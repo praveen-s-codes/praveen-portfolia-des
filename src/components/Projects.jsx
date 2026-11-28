@@ -87,7 +87,8 @@ export default function Projects({ onSelectProject }) {
                 width={1024}
                 height={488}
                 className="project-image"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
             </div>
           </article>

@@ -687,9 +687,12 @@
 }
 
 .project-split-visual {
+  padding: clamp(0.625rem, 1.5vw, 1rem);
   border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
   overflow: hidden;
   background-color: var(--color-surface);
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.05);
 }
 
 .project-highlights {
@@ -728,7 +731,10 @@
 .project-image {
   width: 100%;
   height: auto;
+  aspect-ratio: 1024 / 488;
   object-fit: contain;
+  border-radius: 3px;
+  image-rendering: -webkit-optimize-contrast;
   display: block;
   transition: transform var(--duration-base) var(--ease-editorial);
 }
