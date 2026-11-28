@@ -15,28 +15,24 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section contact" aria-labelledby="contact-heading">
+    <section id="contact" className="contact section" aria-labelledby="contact-heading">
       <div className="container">
-        <div className="contact-layout" data-reveal>
-          <div className="contact-main">
-            <p className="section-kicker">
-              <span className="section-kicker-index">{CONTACT_DATA.index}</span>
-              <span>/ {CONTACT_DATA.kicker}</span>
-            </p>
+        <h2 id="contact-heading" className="section__title" data-reveal>
+          Get In <span>Touch</span>
+        </h2>
 
-            <h2 id="contact-heading" className="contact-headline">
-              {CONTACT_DATA.headline}
-            </h2>
+        <div className="contact__container" data-reveal>
+          <div className="contact__content">
+            <h3 className="contact__headline">{CONTACT_DATA.headline}</h3>
+            <p className="contact__subtext">{CONTACT_DATA.subtext}</p>
 
-            <p className="contact-subtext">{CONTACT_DATA.subtext}</p>
-
-            <div className="contact-email-group">
-              <a href={`mailto:${CONTACT_DATA.email}`} className="btn btn-primary">
-                Send an Email <span aria-hidden="true">→</span>
+            <div className="contact__actions">
+              <a href={`mailto:${CONTACT_DATA.email}`} className="button">
+                Send Email <span aria-hidden="true">→</span>
               </a>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="button button--ghost"
                 onClick={handleCopyEmail}
                 aria-live="polite"
               >
@@ -45,29 +41,44 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="contact-links-panel">
-            <h3 className="contact-links-heading">Elsewhere &amp; Resume</h3>
-            <ul className="contact-link-list">
-              {CONTACT_DATA.links.map((item) => (
-                <li key={item.label} className="contact-link-item">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download={item.download ? 'Praveen_Resume.pdf' : undefined}
-                    className="contact-link-anchor"
-                  >
-                    <div>
-                      <span className="contact-link-label">{item.label}</span>
-                      <span className="contact-link-detail">{item.detail}</span>
-                    </div>
-                    <span className="contact-link-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="contact__links">
+            <a
+              href={CONTACT_DATA.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact__link-card"
+            >
+              <div>
+                <span className="contact__link-title">LinkedIn</span>
+                <span className="contact__link-sub">linkedin.com/in/praveen-s-089a62327</span>
+              </div>
+              <span className="contact__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={CONTACT_DATA.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact__link-card"
+            >
+              <div>
+                <span className="contact__link-title">GitHub</span>
+                <span className="contact__link-sub">github.com/praveen-s-codes</span>
+              </div>
+              <span className="contact__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={CONTACT_DATA.resumeHref}
+              download="Praveen_Resume.pdf"
+              className="contact__link-card"
+            >
+              <div>
+                <span className="contact__link-title">Resume (PDF)</span>
+                <span className="contact__link-sub">Download Praveen_Resume.pdf</span>
+              </div>
+              <span className="contact__arrow" aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </div>

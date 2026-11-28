@@ -1,188 +1,187 @@
 export const NAV_ITEMS = [
   { id: 'top', label: 'Home', href: '#top' },
   { id: 'about', label: 'About', href: '#about' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'work', label: 'Work', href: '#work' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export const HERO_DATA = {
-  eyebrow: 'UI/UX & Frontend Developer · Graphic Designer · Content Creator',
+  greeting: "Hello, I'm",
+  name: 'S PRAVEEN',
+  splitLabel: 'Creative',
+  roleLine1: 'UI/UX Designer &',
+  roleLine2: 'Frontend Developer',
   headline: 'Designing ideas. Building digital experiences.',
   intro:
-    'I am Praveen — a B.Tech IT graduate combining UI/UX development, frontend engineering, graphic design, video editing, and content creation to craft clear, engaging digital products.',
-  primaryCta: { label: 'View My Work', href: '#work' },
-  secondaryCta: { label: "Let's Connect", href: '#contact' },
-  resumeCta: { label: 'Download Resume', href: `${import.meta.env.BASE_URL}resume.pdf` },
-  meta: [
-    { label: 'Core Roles', value: 'UI/UX & Frontend' },
-    { label: 'Creative', value: 'Design, Video & Content' },
-    { label: 'Education', value: 'B.Tech in IT' },
-  ],
+    'B.Tech IT student passionate about crafting intuitive user interfaces and responsive, accessible web applications.',
+  profileImage: `${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-11-27%20at%209.52.46%20PM.jpeg`,
+  profileAlt: 'S Praveen — UI/UX Designer and Frontend Developer',
+  resumeHref: `${import.meta.env.BASE_URL}resume.pdf`,
 };
 
 export const ABOUT_DATA = {
-  index: '01',
-  kicker: 'About',
-  title: 'Where visual clarity meets structured engineering.',
-  lead:
-    'With a B.Tech in Information Technology, I approach every digital product from multiple angles: how it communicates visually, how it flows for the user, and how cleanly it is built in code.',
-  paragraphs: [
-    'My work spans UI/UX development, frontend engineering, graphic design, video editing, and content creation. Whether I am wireframing a product interface in Figma, editing visual stories, or building interactive web apps in React, I focus on clarity and intentional craft.',
-    'On the engineering side, I translate design systems into accessible, responsive interfaces using HTML, CSS, JavaScript, React, and Firebase — paying close attention to typographic hierarchy, spacing rhythm, and predictable interactions.',
-  ],
-  pillars: [
-    {
-      number: '01',
-      title: 'Clarity First',
-      description:
-        'Every screen or visual story should communicate what matters most without forcing the audience to decode clutter.',
-    },
-    {
-      number: '02',
-      title: 'Systems Over Decoration',
-      description:
-        'Consistent grids, typographic scale, and reusable components age better than fleeting visual trends.',
-    },
-    {
-      number: '03',
-      title: 'Design to Code Continuity',
-      description:
-        'Understanding both visual media and frontend engineering ensures design intent survives intact into the shipped product.',
-    },
-  ],
+  titleHighlight: 'Creativity',
+  titleRest: 'Is My Passion',
+  description:
+    'I am S Praveen, a B.Tech Information Technology student focused on bridging UI/UX design with clean frontend engineering. My learning journey spans wireframing and prototyping in Figma to building responsive interfaces with HTML, CSS, JavaScript, React, and Firebase.',
+  approachNote:
+    'I believe digital products should feel calm, clear, and effortless — pairing structured visual hierarchy with maintainable code.',
+  image: `${import.meta.env.BASE_URL}images/hero-workspace.jpg`,
+  imageAlt: 'UI/UX Design and Frontend Development workspace',
 };
 
 export const PROJECTS = [
   {
-    id: 'sparktech-digital-marketing',
+    id: 'smart-bus-tracking',
     number: '01',
-    title: 'SparkTech Digital Marketing Website',
-    category: 'Digital Marketing Website / UI/UX',
-    technologies: ['UI/UX Design', 'Figma', 'Responsive Web'],
-    image: `${import.meta.env.BASE_URL}images/sparktech-web.jpg`,
-    imageAlt:
-      'SparkTech Digital Marketing Website homepage showing hero typography, navigation, and digital marketing visual composition',
-    liveUrl: 'https://www.sparktechdm.com/',
+    category: 'Web App',
+    title: 'Smart Bus Tracking',
     summary:
-      'A website redesign for SparkTech Digital Marketing focused on sharper service presentation, visual brand consistency, and a seamless responsive experience across devices.',
-    highlights: [
-      'Digital Marketing Website Redesign',
-      'Structured Service Presentation',
-      'Unified Brand Consistency',
-      'Responsive Desktop & Mobile Interface',
-    ],
+      'Real-time transit tracking web application featuring separate Passenger and Driver dashboards, Firebase authentication, and live GPS location updates.',
+    technologies: ['React', 'Firebase', 'JavaScript'],
+    image: `${import.meta.env.BASE_URL}images/work-frontend.jpg`,
+    imageAlt: 'Smart Bus Tracking development preview',
     caseStudy: {
       problem:
-        'The existing digital marketing web presence lacked a cohesive visual system and made it difficult for prospective clients to quickly evaluate core services.',
+        'Commuters often lack real-time visibility into active bus locations and upcoming stops along a route.',
       solution:
-        'Redesigned the website architecture around clear service pillars, scannable capability blocks, and an editorial grid that guides visitors naturally toward inquiry.',
+        'Built separate Passenger and Driver dashboards with Firebase Authentication and live GPS synchronization.',
       designApproach:
-        'Established a unified typographic scale, restrained colour tokens, and modular section layouts in Figma so every page shared the same visual rhythm and brand voice.',
+        'Focused on glanceable route states and distinct role-based navigation so neither passengers nor drivers see clutter.',
       implementation:
-        'Prototyped interactive desktop and mobile breakpoints to verify responsive behaviour, navigation ergonomics, and readable line lengths across screen sizes.',
+        'Developed with React, JavaScript, and Firebase Realtime listeners for live location updates.',
+    },
+  },
+  {
+    id: 'sparktech',
+    number: '02',
+    category: 'UI/UX & Web',
+    title: 'SparkTech',
+    summary:
+      'Digital marketing agency website redesign focused on clear service presentation, unified brand consistency, and responsive layouts across devices.',
+    technologies: ['UI/UX Design', 'Figma', 'Responsive Web'],
+    image: `${import.meta.env.BASE_URL}images/sparktech-web.jpg`,
+    imageAlt: 'SparkTech Digital Marketing Website preview',
+    liveUrl: 'https://www.sparktechdm.com/',
+    caseStudy: {
+      problem:
+        'The agency web presence needed clearer service organization and a cohesive visual system.',
+      solution:
+        'Redesigned the layout around scannable service pillars, strong typography, and responsive grids.',
+      designApproach:
+        'Created consistent spacing, color tokens, and modular sections in Figma.',
+      implementation:
+        'Verified responsive behavior across desktop, tablet, and mobile viewports.',
+    },
+  },
+  {
+    id: 'sarang-living',
+    number: '03',
+    category: 'Brand & UI',
+    title: 'Sarang Living',
+    summary:
+      'Brand identity exploration and creative product presentation crafted with warm editorial restraint and cohesive visual direction.',
+    technologies: ['Brand Identity', 'UI Design', 'Social Media Design'],
+    image: `${import.meta.env.BASE_URL}images/work-uiux.jpg`,
+    imageAlt: 'Sarang Living brand and UI design preview',
+    caseStudy: {
+      problem:
+        'A modern lifestyle brand needed a cohesive visual identity and curated product presentation.',
+      solution:
+        'Developed an editorial brand direction combining warm neutrals, restrained typography, and clean framing.',
+      designApproach:
+        'Explored monogram lockups, color palettes, and grid-based social layouts.',
+      implementation:
+        'Produced reusable visual templates ready for consistent product storytelling.',
     },
   },
 ];
 
-export const SKILLS_INTRO = {
-  label: 'WHAT I DO',
-  title: 'Skills & Expertise',
-  description:
-    'A combination of creative thinking, design principles, and development skills to build meaningful digital experiences.',
+export const TIMELINE_DATA = {
+  education: [
+    {
+      title: 'B.Tech in Information Technology',
+      subtitle: 'Undergraduate Engineering',
+      year: 'Pursuing',
+      description:
+        'Building strong foundations in software engineering, web technologies, problem-solving, and human-centered interface design.',
+    },
+  ],
+  journey: [
+    {
+      title: 'UI/UX Design & Prototyping',
+      subtitle: 'Figma · Wireframing · User Flows',
+      year: 'Core Focus',
+      description:
+        'Designing user-friendly interfaces, wireframes, and interactive prototypes with attention to usability and visual hierarchy.',
+    },
+    {
+      title: 'Frontend Web Development',
+      subtitle: 'HTML · CSS · JavaScript · React · Firebase',
+      year: 'Core Focus',
+      description:
+        'Translating design systems into responsive, accessible web applications and real-time interfaces.',
+    },
+    {
+      title: 'Graphic Design & Content Creation',
+      subtitle: 'Adobe Photoshop · Video Editing · Visual Media',
+      year: 'Creative',
+      description:
+        'Combining graphic design and video editing to communicate ideas clearly across digital platforms.',
+    },
+  ],
 };
 
-export const SKILLS_BENTO = [
+export const SKILLS_DATA = {
+  developmentSkills: [
+    'HTML',
+    'CSS',
+    'JavaScript',
+    'React',
+    'Frontend Development',
+    'UI/UX Design',
+  ],
+  tools: [
+    'Figma',
+    'Wireframing',
+    'Prototyping',
+    'Firebase',
+    'Git & GitHub',
+    'VS Code',
+    'Adobe Photoshop',
+    'Antigravity',
+  ],
+};
+
+export const APPROACH_PILLARS = [
   {
-    id: 'ui-ux-design',
     number: '01',
-    title: 'UI/UX Design',
+    title: 'Clarity First',
     description:
-      'Designing intuitive and user-friendly digital experiences with a focus on usability, clarity, and visual consistency.',
-    skills: [
-      'Figma',
-      'Wireframing',
-      'Prototyping',
-      'User Research',
-      'UI Design',
-      'Responsive Design',
-    ],
-    image: `${import.meta.env.BASE_URL}images/work-uiux.jpg`,
-    imageAlt: 'Engaging UI/UX Design showcase',
-    variant: 'featured',
+      'Every screen should guide attention naturally and communicate what matters without visual noise.',
   },
   {
-    id: 'frontend-development',
     number: '02',
-    title: 'Frontend Development',
+    title: 'Responsive Precision',
     description:
-      'Transforming design concepts into responsive, functional, and accessible web interfaces.',
-    skills: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'React.js',
-      'Responsive Web Design',
-    ],
-    image: `${import.meta.env.BASE_URL}images/work-frontend.jpg`,
-    imageAlt: 'Frontend Development code editor workspace',
-    variant: 'code',
+      'Interfaces are crafted to feel balanced and intentional from 320px mobile screens to wide desktops.',
   },
   {
-    id: 'programming',
     number: '03',
-    title: 'Programming',
+    title: 'Design-to-Code Continuity',
     description:
-      'Building programming fundamentals and strengthening logical problem-solving skills.',
-    skills: ['Python', 'C', 'Java'],
-    variant: 'standard',
-  },
-  {
-    id: 'tools-workflow',
-    number: '04',
-    title: 'Tools & Workflow',
-    description:
-      'Tools I use for designing, developing, managing, and building digital projects.',
-    skills: ['GitHub', 'VS Code', 'Adobe Photoshop', 'Antigravity'],
-    variant: 'standard',
-  },
-  {
-    id: 'currently-exploring',
-    number: '05',
-    title: 'Currently Exploring',
-    description:
-      'Continuously exploring emerging technologies and expanding my technical knowledge.',
-    skills: ['Artificial Intelligence', 'Machine Learning'],
-    variant: 'exploring',
+      'Understanding both Figma and React ensures visual craft survives intact into production code.',
   },
 ];
 
 export const CONTACT_DATA = {
-  index: '04',
-  kicker: 'Contact',
-  headline: "Let's build something thoughtful together.",
+  headline: "Let's Build Something Meaningful",
   subtext:
-    'Open to UI/UX development, frontend engineering, graphic design, video editing, and content creation collaborations.',
+    'Open to UI/UX design, frontend development, and creative collaborations.',
   email: 'senthilpraveen200718@gmail.com',
-  links: [
-    {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/praveen-s-089a62327',
-      detail: 'linkedin.com/in/praveen-s-089a62327',
-      external: true,
-    },
-    {
-      label: 'GitHub',
-      href: 'https://github.com/praveen-s-codes',
-      detail: 'github.com/praveen-s-codes',
-      external: true,
-    },
-    {
-      label: 'Resume',
-      href: `${import.meta.env.BASE_URL}resume.pdf`,
-      detail: 'Download PDF resume',
-      external: false,
-      download: true,
-    },
-  ],
+  linkedin: 'https://www.linkedin.com/in/praveen-s-089a62327',
+  github: 'https://github.com/praveen-s-codes',
+  resumeHref: `${import.meta.env.BASE_URL}resume.pdf`,
 };

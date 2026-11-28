@@ -2,97 +2,77 @@ import { PROJECTS } from '../data/portfolioData';
 
 export default function Projects({ onSelectProject }) {
   return (
-    <section id="work" className="section work" aria-labelledby="work-heading">
+    <section id="projects" className="projects section" aria-labelledby="projects-heading">
       <div className="container">
-        <div className="work-header" data-reveal>
-          <p className="section-kicker">
-            <span className="section-kicker-index">03</span>
-            <span>/ Selected Work</span>
-          </p>
-          <h2 id="work-heading" className="section-title">
-            Selected Projects
-          </h2>
-        </div>
+        <h2 id="projects-heading" className="section__title" data-reveal>
+          Selected <span>Projects</span>
+        </h2>
 
-        {PROJECTS.map((project) => (
-          <article
-            key={project.id}
-            className="project-split"
-            data-reveal
-            aria-labelledby={`project-${project.id}`}
-          >
-            <div className="project-split-info">
-              <div className="project-meta-row">
-                <span className="project-index">{project.number}</span>
-                <span className="project-category">{project.category}</span>
-              </div>
+        <div className="projects__list">
+          {PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              className="projects__card"
+              data-reveal
+              aria-labelledby={`project-${project.id}`}
+            >
+              <div className="blob-animate projects__blob" aria-hidden="true" />
 
-              <h3 id={`project-${project.id}`} className="project-title">
-                {project.title}
-              </h3>
+              <div className="projects__content">
+                <div className="projects__number">
+                  <span className="projects__num">{project.number}</span>
+                  <span className="projects__cat">{project.category}</span>
+                </div>
 
-              <p className="project-summary">{project.summary}</p>
+                <h3 id={`project-${project.id}`} className="projects__title">
+                  {project.title}
+                </h3>
 
-              <ul className="project-highlights">
-                {project.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+                <p className="projects__description">{project.summary}</p>
 
-              <div className="project-footer-row">
-                <ul className="tech-list" aria-label="Technologies used">
-                  {project.technologies.map((tech) => (
-                    <li key={tech} className="tech-tag">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <div className="projects__tech-wrap">
+                  <span className="projects__subtitle">Technologies Used</span>
+                  <ul className="projects__tech-list" aria-label="Technologies used">
+                    {project.technologies.map((tech) => (
+                      <li key={tech} className="projects__tech-tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                <div className="project-links-group">
+                <div className="projects__actions">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-action"
+                      className="button"
                     >
-                      Visit Live Site <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-action"
-                    >
-                      GitHub Repo <span aria-hidden="true">↗</span>
+                      View Project <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   <button
                     type="button"
-                    className="project-action"
+                    className="button button--ghost"
                     onClick={() => onSelectProject(project)}
                   >
-                    View Case Study <span aria-hidden="true">→</span>
+                    Case Study <span aria-hidden="true">→</span>
                   </button>
                 </div>
               </div>
-            </div>
 
-            <div className="project-split-visual">
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                width={1024}
-                height={488}
-                className="project-image"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          </article>
-        ))}
+              <div className="projects__image">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className="projects__img"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

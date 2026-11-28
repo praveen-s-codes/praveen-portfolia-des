@@ -8,7 +8,7 @@
   <meta name="description"
     content="Portfolio of Praveen, purshing B tech IT , UI/UX Designer, and Frontend Developer crafting clear, human-centered interfaces and modern web applications." />
   <meta name="author" content="Praveen" />
-  <meta name="theme-color" content="#F8F7F2" />
+  <meta name="theme-color" content="#00000A" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -25,17 +25,17 @@
     (function () {
       try {
         var saved = localStorage.getItem('praveen-theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Typography: Space Grotesk & Inter -->
+  <!-- Typography: Unbounded & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 </head>
 

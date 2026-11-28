@@ -3,7 +3,9 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
+import Approach from './components/Approach';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetails from './pages/ProjectDetails';
@@ -11,7 +13,7 @@ import { PROJECTS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
-const SECTION_IDS = ['top', 'about', 'skills', 'work', 'contact'];
+const SECTION_IDS = ['top', 'about', 'projects', 'experience', 'skills', 'contact'];
 
 function getProjectFromHash() {
   const match = window.location.hash.match(/^#\/projects\/(.+)$/);
@@ -23,9 +25,9 @@ function getInitialTheme() {
   try {
     const saved = localStorage.getItem('praveen-theme');
     if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -45,6 +47,10 @@ export default function App() {
     }
   }, [theme]);
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   useEffect(() => {
     const onHashChange = () => {
       setSelectedProject(getProjectFromHash());
@@ -53,20 +59,16 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
   const handleSelectProject = (project) => {
     window.location.hash = `#/projects/${project.id}`;
     setSelectedProject(project);
   };
 
-  const handleBackToWork = () => {
+  const handleBackToProjects = () => {
     setSelectedProject(null);
-    window.history.replaceState(null, '', '#work');
+    window.history.replaceState(null, '', '#projects');
     requestAnimationFrame(() => {
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     });
   };
 
@@ -98,26 +100,28 @@ export default function App() {
       </a>
 
       <Navbar
-        activeSection={selectedProject ? 'work' : activeSection}
+        activeSection={selectedProject ? 'projects' : activeSection}
+        onSectionClick={handleSectionClick}
         theme={theme}
         onToggleTheme={handleToggleTheme}
-        onSectionClick={handleSectionClick}
       />
 
-      <main id="main-content" className="page-transition">
+      <main id="main-content" className="main">
         {selectedProject ? (
           <ProjectDetails
             project={selectedProject}
             allProjects={PROJECTS}
-            onBack={handleBackToWork}
+            onBack={handleBackToProjects}
             onSelectProject={handleSelectProject}
           />
         ) : (
           <>
             <Hero />
             <About />
-            <Skills />
             <Projects onSelectProject={handleSelectProject} />
+            <Experience />
+            <Skills />
+            <Approach />
             <Contact />
           </>
         )}
