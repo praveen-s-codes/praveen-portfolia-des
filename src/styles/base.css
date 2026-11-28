@@ -160,21 +160,26 @@ h4 {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 23, 23, 0.1);
 }
 
 .btn-secondary:hover {
   background-color: var(--color-ink);
   color: var(--color-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 23, 23, 0.08);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 /* Scroll Reveal */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 18px, 0);
   transition:
     opacity var(--duration-slow) var(--ease-editorial),
     transform var(--duration-slow) var(--ease-editorial);
@@ -182,7 +187,7 @@ h4 {
 
 [data-reveal='visible'] {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Reduced Motion */
@@ -199,8 +204,11 @@ h4 {
     transition-duration: 0.01ms !important;
   }
 
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
+  [data-reveal],
+  .pillar-item,
+  .bento-card,
+  .about-portrait {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

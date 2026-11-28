@@ -84,6 +84,7 @@
 
   .site-header.is-scrolled {
     border-bottom-color: var(--color-border);
+    box-shadow: 0 4px 20px rgba(23, 23, 23, 0.04);
   }
 }
 
@@ -279,7 +280,7 @@
   font-weight: 600;
 }
 
-.nav-mobile-bar-link.is-active::after {
+.nav-mobile-bar-link::after {
   content: '';
   position: absolute;
   left: 12%;
@@ -287,6 +288,13 @@
   bottom: 0;
   height: 2px;
   background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.nav-mobile-bar-link.is-active::after {
+  transform: scaleX(1);
 }
 
 @media (min-width: 768px) {
@@ -313,6 +321,29 @@
   align-items: center;
 }
 
+/* Staggered Hero Entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroVisualReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -324,6 +355,7 @@
   letter-spacing: 0.14em;
   color: var(--color-secondary);
   margin-bottom: 1.5rem;
+  animation: heroFadeUp 480ms var(--ease-editorial) 40ms both;
 }
 
 .hero-eyebrow-rule {
@@ -338,6 +370,7 @@
   line-height: 1.04;
   letter-spacing: -0.035em;
   max-width: 14ch;
+  animation: heroFadeUp 520ms var(--ease-editorial) 120ms both;
 }
 
 .hero-headline-accent {
@@ -350,6 +383,7 @@
   color: var(--color-ink-soft);
   max-width: 52ch;
   line-height: 1.7;
+  animation: heroFadeUp 520ms var(--ease-editorial) 200ms both;
 }
 
 .hero-actions {
@@ -357,11 +391,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  animation: heroFadeUp 520ms var(--ease-editorial) 280ms both;
 }
 
 /* Right-Side Hero Visual */
 .hero-visual {
   width: 100%;
+  animation: heroVisualReveal 600ms var(--ease-editorial) 180ms both;
 }
 
 .hero-visual-frame {
@@ -469,7 +505,30 @@
   object-fit: cover;
   object-position: center top;
   display: block;
+  transform: scale(1.03);
+  transition: transform 700ms var(--ease-editorial);
 }
+
+.about-media[data-reveal='visible'] .about-portrait {
+  transform: scale(1);
+}
+
+.pillar-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 480ms var(--ease-editorial),
+    transform 480ms var(--ease-editorial);
+}
+
+.about-content[data-reveal='visible'] .pillar-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.about-content[data-reveal='visible'] .pillar-item:nth-child(1) { transition-delay: 80ms; }
+.about-content[data-reveal='visible'] .pillar-item:nth-child(2) { transition-delay: 160ms; }
+.about-content[data-reveal='visible'] .pillar-item:nth-child(3) { transition-delay: 240ms; }
 
 .about-portrait-caption {
   display: flex;
@@ -987,11 +1046,25 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
   transition:
-    transform 240ms var(--ease-editorial),
+    opacity 500ms var(--ease-editorial),
+    transform 260ms var(--ease-editorial),
     border-color 240ms var(--ease-editorial),
     box-shadow 240ms var(--ease-editorial);
 }
+
+.bento-grid[data-reveal='visible'] .bento-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.bento-grid[data-reveal='visible'] .bento-card:nth-child(1) { transition-delay: 40ms; }
+.bento-grid[data-reveal='visible'] .bento-card:nth-child(2) { transition-delay: 100ms; }
+.bento-grid[data-reveal='visible'] .bento-card:nth-child(3) { transition-delay: 160ms; }
+.bento-grid[data-reveal='visible'] .bento-card:nth-child(4) { transition-delay: 220ms; }
+.bento-grid[data-reveal='visible'] .bento-card:nth-child(5) { transition-delay: 280ms; }
 
 .bento-card:hover {
   transform: translateY(-3px);
@@ -1226,9 +1299,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: 1.25rem;
+  min-height: 56px;
+  padding-block: 1.15rem;
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-editorial);
+  transition:
+    color var(--duration-fast) var(--ease-editorial),
+    padding-left var(--duration-fast) var(--ease-editorial);
+}
+
+.contact-link-anchor:hover {
+  padding-left: 0.4rem;
 }
 
 .contact-link-anchor:hover .contact-link-label,
