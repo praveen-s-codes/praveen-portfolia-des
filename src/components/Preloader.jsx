@@ -6,9 +6,6 @@ export default function Preloader({ onDone }) {
       <div className="preloader__blob preloader__blob--2" />
 
       <div className="preloader__inner">
-        {/* Greeting line */}
-        <span className="preloader__hello">Hello, World 👋</span>
-
         {/* Name letter-by-letter */}
         <h1 className="preloader__name" aria-label="S PRAVEEN">
           {'S PRAVEEN'.split('').map((char, i) => (
