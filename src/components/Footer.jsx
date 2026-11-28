@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="container">
           <p className="mobile-connect-kicker">Connect</p>
           <div className="mobile-connect-grid">
-            <a href="#/contact" className="mobile-connect-card">
+            <a href="#contact" className="mobile-connect-card">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />

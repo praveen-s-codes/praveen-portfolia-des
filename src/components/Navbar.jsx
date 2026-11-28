@@ -18,7 +18,7 @@ function ThemeIcon({ theme }) {
   );
 }
 
-export default function Navbar({ activeSection, theme, onToggleTheme }) {
+export default function Navbar({ activeSection, theme, onToggleTheme, onSectionClick }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,13 +30,21 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const handleNavClick = (e, sectionId) => {
+    if (onSectionClick) {
+      e.preventDefault();
+      onSectionClick(sectionId);
+    }
+  };
+
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container nav-inner">
         <a
-          href="#/"
+          href="#top"
           className="wordmark"
           aria-label="S Praveen home"
+          onClick={(e) => handleNavClick(e, 'top')}
         >
           <span className="wordmark-initial">S</span>
           <span className="wordmark-name">PRAVEEN</span>
@@ -53,7 +61,8 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                     <a
                       href={item.href}
                       className={`nav-link ${isActive ? 'is-active' : ''}`}
-                      aria-current={isActive ? 'page' : undefined}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={(e) => handleNavClick(e, item.id)}
                     >
                       {item.label}
                     </a>
@@ -96,7 +105,8 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                   <a
                     href={item.href}
                     className={`nav-mobile-bar-link ${isActive ? 'is-active' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleNavClick(e, item.id)}
                   >
                     {item.label}
                   </a>

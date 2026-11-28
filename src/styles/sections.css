@@ -3,12 +3,10 @@
    ========================================================================== */
 .page-transition {
   animation: pageFadeIn var(--duration-slow) var(--ease-editorial) both;
-  min-height: calc(100vh - var(--nav-height) - 88px);
 }
 
-.page-transition > .section {
+.page-transition > .hero {
   border-top: none;
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .mobile-route-veil {

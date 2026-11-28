@@ -6,7 +6,7 @@ export default function Projects({ onSelectProject }) {
       <div className="container">
         <div className="work-header" data-reveal>
           <p className="section-kicker">
-            <span className="section-kicker-index">02</span>
+            <span className="section-kicker-index">03</span>
             <span>/ Selected Work</span>
           </p>
           <h2 id="work-heading" className="section-title">

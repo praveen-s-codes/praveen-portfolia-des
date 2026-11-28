@@ -1,9 +1,9 @@
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#/' },
-  { id: 'about', label: 'About', href: '#/about' },
-  { id: 'work', label: 'Work', href: '#/work' },
-  { id: 'skills', label: 'Skills', href: '#/skills' },
-  { id: 'contact', label: 'Contact', href: '#/contact' },
+  { id: 'top', label: 'Home', href: '#top' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export const HERO_DATA = {
@@ -11,8 +11,9 @@ export const HERO_DATA = {
   headline: 'Designing ideas. Building digital experiences.',
   intro:
     'I am Praveen — a B.Tech IT graduate combining UI/UX development, frontend engineering, graphic design, video editing, and content creation to craft clear, engaging digital products.',
-  primaryCta: { label: 'View My Work', href: '#/work' },
-  secondaryCta: { label: "Let's Connect", href: '#/contact' },
+  primaryCta: { label: 'View My Work', href: '#work' },
+  secondaryCta: { label: "Let's Connect", href: '#contact' },
+  resumeCta: { label: 'Download Resume', href: `${import.meta.env.BASE_URL}resume.pdf` },
   meta: [
     { label: 'Core Roles', value: 'UI/UX & Frontend' },
     { label: 'Creative', value: 'Design, Video & Content' },
