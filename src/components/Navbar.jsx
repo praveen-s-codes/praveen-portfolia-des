@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NAV_ITEMS } from '../data/portfolioData';
 
 function ThemeIcon({ theme }) {
@@ -19,9 +19,7 @@ function ThemeIcon({ theme }) {
 }
 
 export default function Navbar({ activeSection, theme, onToggleTheme }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -32,31 +30,6 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [menuOpen]);
-
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-  };
-
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container nav-inner">
@@ -64,7 +37,6 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
           href="#/"
           className="wordmark"
           aria-label="S Praveen home"
-          onClick={handleLinkClick}
         >
           <span className="wordmark-initial">S</span>
           <span className="wordmark-name">PRAVEEN</span>
@@ -82,7 +54,6 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                       href={item.href}
                       className={`nav-link ${isActive ? 'is-active' : ''}`}
                       aria-current={isActive ? 'page' : undefined}
-                      onClick={handleLinkClick}
                     >
                       {item.label}
                     </a>
@@ -111,62 +82,30 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             <ThemeIcon theme={theme} />
             <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
-
-          <button
-            ref={toggleRef}
-            type="button"
-            className="nav-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span className="nav-toggle-line" />
-            <span className="nav-toggle-line" />
-          </button>
         </div>
       </div>
 
-      <div
-        id="mobile-navigation"
-        className={`nav-mobile ${menuOpen ? 'is-open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <nav aria-label="Mobile navigation" className="container nav-mobile-inner">
-          <ul className="nav-mobile-list">
-            {NAV_ITEMS.map((item, idx) => {
+      {/* Dedicated directly visible mobile navigation bar (< 768px) */}
+      <nav className="nav-mobile-bar" aria-label="Mobile navigation">
+        <div className="container">
+          <ul className="nav-mobile-bar-list">
+            {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <li key={item.id}>
+                <li key={item.id} className="nav-mobile-bar-item">
                   <a
                     href={item.href}
-                    className={`nav-mobile-link ${isActive ? 'is-active' : ''}`}
+                    className={`nav-mobile-bar-link ${isActive ? 'is-active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={handleLinkClick}
                   >
-                    <span className="nav-mobile-index">0{idx + 1}</span>
-                    <span>{item.label}</span>
-                    {isActive && <span className="nav-mobile-active-dot" aria-hidden="true" />}
+                    {item.label}
                   </a>
                 </li>
               );
             })}
           </ul>
-          <div className="nav-mobile-footer">
-            <a
-              href={`${import.meta.env.BASE_URL}resume.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={handleLinkClick}
-            >
-              View Resume (PDF) <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }
