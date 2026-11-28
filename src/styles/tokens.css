@@ -1,0 +1,56 @@
+:root {
+  /* Core Palette */
+  --color-bg: #F8F7F2;
+  --color-surface: #F1EFE7;
+  --color-surface-white: #FFFFFF;
+  --color-header-bg: rgba(248, 247, 242, 0.92);
+  --color-ink: #171717;
+  --color-ink-soft: #2E2E2E;
+  --color-secondary: #777777;
+  --color-accent: #D78700;
+  --color-accent-dark: #B57000;
+
+  /* Borders & Rules */
+  --color-border: rgba(23, 23, 23, 0.12);
+  --color-border-strong: rgba(23, 23, 23, 0.28);
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: clamp(2rem, 3.2vw, 2.75rem);
+  --text-hero: clamp(2.5rem, 5.6vw, 4.75rem);
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 8vw, 7.5rem);
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+  --duration-slow: 600ms;
+}
+
+[data-theme='dark'] {
+  --color-bg: #121210;
+  --color-surface: #1B1B18;
+  --color-surface-white: #23231F;
+  --color-header-bg: rgba(18, 18, 16, 0.92);
+  --color-ink: #F4F2EC;
+  --color-ink-soft: #C9C6BC;
+  --color-secondary: #9C998F;
+  --color-accent: #E59A1A;
+  --color-accent-dark: #D78700;
+  --color-border: rgba(244, 242, 236, 0.14);
+  --color-border-strong: rgba(244, 242, 236, 0.28);
+}
