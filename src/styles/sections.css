@@ -8,7 +8,11 @@
 
 .page-transition > .section {
   border-top: none;
-  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.mobile-route-veil {
+  display: none;
 }
 
 @keyframes pageFadeIn {
@@ -19,6 +23,43 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-transition {
+    animation: mobilePageSlide 360ms var(--ease-editorial) both;
+  }
+
+  .mobile-route-veil {
+    display: block;
+    position: fixed;
+    inset: var(--nav-height) 0 0 0;
+    background-color: var(--color-bg);
+    pointer-events: none;
+    z-index: 90;
+    animation: mobileVeilFade 340ms var(--ease-editorial) forwards;
+  }
+}
+
+@keyframes mobilePageSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileVeilFade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -231,14 +272,29 @@
   border-top: 1px solid var(--color-border);
   z-index: 95;
   overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0);
+  transition:
+    opacity 260ms var(--ease-editorial),
+    transform 260ms var(--ease-editorial),
+    visibility 260ms;
+}
+
+.nav-mobile.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
 }
 
 .nav-mobile-inner {
-  padding-block: 2.5rem;
+  padding-block: 2rem 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
   gap: 2rem;
 }
 
@@ -249,18 +305,28 @@
 
 .nav-mobile-link {
   display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
-  padding-block: 1.25rem;
+  align-items: center;
+  gap: 1.125rem;
+  min-height: 56px;
+  padding-block: 0.95rem;
   border-bottom: 1px solid var(--color-border);
   font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-size: clamp(1.375rem, 5vw, 1.75rem);
   font-weight: 600;
   text-decoration: none;
+  transition: color 180ms var(--ease-editorial);
 }
 
 .nav-mobile-link.is-active {
   color: var(--color-accent);
+}
+
+.nav-mobile-active-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
 }
 
 .nav-mobile-index {

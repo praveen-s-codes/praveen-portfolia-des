@@ -85,6 +85,7 @@ export default function App() {
       />
 
       <main id="main-content" key={route.page + (route.project?.id || '')} className="page-transition">
+        <div className="mobile-route-veil" aria-hidden="true" />
         {route.page === 'home' && <Hero />}
         {route.page === 'about' && <About />}
         {route.page === 'work' && <Projects onSelectProject={handleSelectProject} />}

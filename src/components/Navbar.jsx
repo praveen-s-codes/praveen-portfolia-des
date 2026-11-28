@@ -42,10 +42,12 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
       }
     };
 
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -128,7 +130,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
       <div
         id="mobile-navigation"
         className={`nav-mobile ${menuOpen ? 'is-open' : ''}`}
-        hidden={!menuOpen}
+        aria-hidden={!menuOpen}
       >
         <nav aria-label="Mobile navigation" className="container nav-mobile-inner">
           <ul className="nav-mobile-list">
@@ -139,10 +141,13 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                   <a
                     href={item.href}
                     className={`nav-mobile-link ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                    tabIndex={menuOpen ? 0 : -1}
                     onClick={handleLinkClick}
                   >
                     <span className="nav-mobile-index">0{idx + 1}</span>
                     <span>{item.label}</span>
+                    {isActive && <span className="nav-mobile-active-dot" aria-hidden="true" />}
                   </a>
                 </li>
               );
@@ -154,6 +159,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
+              tabIndex={menuOpen ? 0 : -1}
               onClick={handleLinkClick}
             >
               View Resume (PDF) <span aria-hidden="true">↗</span>
