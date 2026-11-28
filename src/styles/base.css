@@ -207,7 +207,8 @@ h4 {
   [data-reveal],
   .pillar-item,
   .bento-card,
-  .about-portrait {
+  .about-portrait,
+  .project-highlights li {
     opacity: 1 !important;
     transform: none !important;
   }
