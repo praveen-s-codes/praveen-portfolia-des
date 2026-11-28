@@ -32,7 +32,7 @@ export default function Hero() {
         <aside className="hero-visual" aria-label="UI/UX Designer and Frontend Developer workspace">
           <div className="hero-visual-frame">
             <img
-              src="/images/hero-workspace.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-workspace.jpg`}
               alt="UI/UX Designer and Frontend Developer workspace showcasing web design, code editor, and creative tools"
               width={1024}
               height={768}

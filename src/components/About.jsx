@@ -44,7 +44,7 @@ export default function About() {
           <div className="about-media" data-reveal>
             <figure className="about-portrait-frame">
               <img
-                src="/images/WhatsApp%20Image%202026-11-27%20at%209.52.46%20PM.jpeg"
+                src={`${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-11-27%20at%209.52.46%20PM.jpeg`}
                 alt="Portrait of Praveen, UI/UX Developer and Frontend Developer"
                 className="about-portrait"
                 loading="lazy"

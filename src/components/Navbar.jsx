@@ -90,7 +90,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             </ul>
 
             <a
-              href="/resume.pdf"
+              href={`${import.meta.env.BASE_URL}resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-resume"
@@ -150,7 +150,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
           </ul>
           <div className="nav-mobile-footer">
             <a
-              href="/resume.pdf"
+              href={`${import.meta.env.BASE_URL}resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
