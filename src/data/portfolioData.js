@@ -34,29 +34,8 @@ export const ABOUT_DATA = {
 
 export const PROJECTS = [
   {
-    id: 'smart-bus-tracking',
-    number: '01',
-    category: 'Web App',
-    title: 'Smart Bus Tracking',
-    summary:
-      'Real-time transit tracking web application featuring separate Passenger and Driver dashboards, Firebase authentication, and live GPS location updates.',
-    technologies: ['React', 'Firebase', 'JavaScript'],
-    image: `${import.meta.env.BASE_URL}images/work-frontend.jpg`,
-    imageAlt: 'Smart Bus Tracking development preview',
-    caseStudy: {
-      problem:
-        'Commuters often lack real-time visibility into active bus locations and upcoming stops along a route.',
-      solution:
-        'Built separate Passenger and Driver dashboards with Firebase Authentication and live GPS synchronization.',
-      designApproach:
-        'Focused on glanceable route states and distinct role-based navigation so neither passengers nor drivers see clutter.',
-      implementation:
-        'Developed with React, JavaScript, and Firebase Realtime listeners for live location updates.',
-    },
-  },
-  {
     id: 'sparktech',
-    number: '02',
+    number: '01',
     category: 'UI/UX & Web',
     title: 'SparkTech',
     summary:
@@ -74,27 +53,6 @@ export const PROJECTS = [
         'Created consistent spacing, color tokens, and modular sections in Figma.',
       implementation:
         'Verified responsive behavior across desktop, tablet, and mobile viewports.',
-    },
-  },
-  {
-    id: 'sarang-living',
-    number: '03',
-    category: 'Brand & UI',
-    title: 'Sarang Living',
-    summary:
-      'Brand identity exploration and creative product presentation crafted with warm editorial restraint and cohesive visual direction.',
-    technologies: ['Brand Identity', 'UI Design', 'Social Media Design'],
-    image: `${import.meta.env.BASE_URL}images/work-uiux.jpg`,
-    imageAlt: 'Sarang Living brand and UI design preview',
-    caseStudy: {
-      problem:
-        'A modern lifestyle brand needed a cohesive visual identity and curated product presentation.',
-      solution:
-        'Developed an editorial brand direction combining warm neutrals, restrained typography, and clean framing.',
-      designApproach:
-        'Explored monogram lockups, color palettes, and grid-based social layouts.',
-      implementation:
-        'Produced reusable visual templates ready for consistent product storytelling.',
     },
   },
 ];
