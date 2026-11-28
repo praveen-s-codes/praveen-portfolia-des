@@ -1,0 +1,42 @@
+name: CI — Build Verification
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Production Build Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Run production build
+        run: npm run build
+
+      - name: Verify build output
+        if: always()
+        run: |
+          if [ -f "dist/index.html" ]; then
+            echo "Build succeeded: dist/index.html generated." >> "$GITHUB_STEP_SUMMARY"
+            ls -lh dist/
+          else
+            echo "Build failed: dist/index.html was not generated." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
