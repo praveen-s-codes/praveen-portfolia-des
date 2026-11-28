@@ -9,6 +9,7 @@ import Approach from './components/Approach';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetails from './pages/ProjectDetails';
+import Preloader from './components/Preloader';
 import { PROJECTS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -34,9 +35,16 @@ function getInitialTheme() {
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(getProjectFromHash);
   const [theme, setTheme] = useState(getInitialTheme);
+  const [loading, setLoading] = useState(true);
   const activeSection = useActiveSection(selectedProject ? [] : SECTION_IDS);
 
   useScrollReveal(selectedProject ? selectedProject.id : 'single-page');
+
+  // Hide preloader after animation completes (2.8s fade-out starts + 0.5s duration)
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 3400);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -94,7 +102,9 @@ export default function App() {
   };
 
   return (
-    <div className="page-shell">
+    <div className={`page-shell${loading ? ' page-shell--loading' : ''}`}>
+      {loading && <Preloader />}
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

@@ -1,4 +1,165 @@
 /* ==========================================================================
+   Preloader / Intro Animation
+   ========================================================================== */
+
+/* Keyframes */
+@keyframes preloaderFadeOut {
+  0%   { opacity: 1; visibility: visible; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@keyframes preloaderLetterIn {
+  0%   { opacity: 0; transform: translateY(40px) rotateX(90deg); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0deg); filter: blur(0); }
+}
+
+@keyframes preloaderHelloIn {
+  0%   { opacity: 0; transform: translateY(-18px); letter-spacing: 0.4em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: 0.2em; }
+}
+
+@keyframes preloaderRoleIn {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 0.65; transform: translateY(0); }
+}
+
+@keyframes preloaderBarFill {
+  0%   { width: 0%; }
+  80%  { width: 100%; }
+  100% { width: 100%; }
+}
+
+@keyframes preloaderBlobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.08); }
+  66%       { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* Overlay */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--body-color);
+  overflow: hidden;
+  animation: preloaderFadeOut 500ms var(--ease-editorial) 2.8s both;
+}
+
+/* Blobs */
+.preloader__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: preloaderBlobDrift 6s ease-in-out infinite;
+}
+
+.preloader__blob--1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsl(255, 70%, 55%, 0.35), transparent 70%);
+  top: -100px;
+  left: -80px;
+  animation-delay: 0s;
+}
+
+.preloader__blob--2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, hsl(220, 80%, 55%, 0.22), transparent 70%);
+  bottom: -80px;
+  right: -60px;
+  animation-delay: -3s;
+}
+
+/* Inner content */
+.preloader__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Greeting */
+.preloader__hello {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--first-color);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: preloaderHelloIn 500ms var(--ease-editorial) 0.1s both;
+}
+
+/* Name */
+.preloader__name {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--title-color);
+  line-height: 1;
+  display: flex;
+  perspective: 600px;
+}
+
+/* Each letter */
+.preloader__letter {
+  display: inline-block;
+  opacity: 0;
+  animation: preloaderLetterIn 500ms var(--ease-editorial) both;
+  /* delay set via inline style */
+}
+
+/* Accent: highlight "S" */
+.preloader__name .preloader__letter:first-child {
+  color: var(--first-color);
+  text-shadow: 0 0 32px hsla(255, 80%, 65%, 0.6);
+}
+
+/* Role */
+.preloader__role {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-color);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: preloaderRoleIn 480ms var(--ease-editorial) 1.2s both;
+  margin-top: 0.25rem;
+}
+
+/* Progress bar */
+.preloader__bar-wrap {
+  margin-top: 2rem;
+  width: clamp(160px, 30vw, 280px);
+  height: 2px;
+  background: var(--glass-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preloader__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--first-color-alt), var(--first-color), var(--first-color-light));
+  border-radius: 999px;
+  animation: preloaderBarFill 2.4s var(--ease-editorial) 0.2s both;
+  box-shadow: 0 0 10px var(--first-color);
+}
+
+/* Page shell hidden during preloader */
+.page-shell--loading {
+  overflow: hidden;
+}
+
+/* ==========================================================================
    Header & Navigation
    ========================================================================== */
 .header {
