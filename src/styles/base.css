@@ -97,6 +97,17 @@ ul {
   padding-inline: var(--gutter);
 }
 
+/* Push main content below fixed navbar */
+.main {
+  padding-top: var(--nav-height);
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding-top: 60px;
+  }
+}
+
 .section {
   position: relative;
   padding-block: var(--section-space);
