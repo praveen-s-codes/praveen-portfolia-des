@@ -149,29 +149,50 @@ export const CONTACT_DATA = {
 
 /**
  * Add verified certifications here.
+ * Place certificate PDF files in: public/assets/certificates/
+ * Optional thumbnail images can go in: public/assets/certificates/
+ *
  * Item shape:
  * {
  *   id: 'unique-id',
  *   title: 'Certificate Title',
  *   issuer: 'Issuing Organization',
  *   issueDate: 'Month Year',
- *   image: `${import.meta.env.BASE_URL}images/certificates/example.jpg`, // optional
- *   imageAlt: 'Certificate preview', // optional
- *   credentialUrl: 'https://...', // optional
+ *   pdfUrl: `${import.meta.env.BASE_URL}assets/certificates/certificate-file.pdf`,
+ *   downloadName: 'Certificate-Title.pdf', // optional custom download filename
+ *   previewImage: `${import.meta.env.BASE_URL}assets/certificates/certificate-thumb.jpg`, // optional thumbnail
+ *   credentialUrl: 'https://...', // optional external verification URL
  * }
  */
-export const CERTIFICATIONS_DATA = [];
+export const CERTIFICATIONS_DATA = [
+  {
+    id: 'icciet-2026-presentation',
+    title: 'Certificate of Presentation — Real Time AI/ML Based Phishing Detection and Prevention',
+    issuer: 'Vidyaa Vikas College of Engineering and Technology (ICCIET 2026)',
+    issueDate: '28–29 March 2026',
+    previewImage: `${import.meta.env.BASE_URL}assets/certificates/icciet-2026-presentation-certificate.jpg`,
+    imageAlt: 'Certificate of Presentation at International Conference on Cognitive Informatics Engineering and Technology 2026',
+    downloadName: 'ICCIET-2026-Presentation-Certificate-Praveen-S.jpg',
+  },
+];
 
 /**
- * Add verified publications, articles, or research papers here.
+ * Add verified conference papers and research publications here.
+ * Place paper PDF files in: public/assets/publications/
+ *
  * Item shape:
  * {
  *   id: 'unique-id',
- *   title: 'Publication Title',
- *   description: 'Short summary of the article or paper.',
- *   date: 'Month Year',
- *   sourceName: 'Medium / IEEE / Dev.to', // optional
- *   sourceUrl: 'https://...', // optional
+ *   title: 'Research Paper Title',
+ *   conference: 'Conference or Journal Name',
+ *   date: 'Month Year', // or '2026'
+ *   authors: 'S Praveen, Co-Author Name',
+ *   abstract: 'Short abstract or description of the research paper.',
+ *   pdfUrl: `${import.meta.env.BASE_URL}assets/publications/paper-file.pdf`,
+ *   downloadName: 'Research-Paper.pdf', // optional custom download filename
+ *   previewImage: `${import.meta.env.BASE_URL}assets/publications/paper-thumb.jpg`, // optional thumbnail
+ *   doiUrl: 'https://doi.org/...', // optional DOI or official publication URL
+ *   doiLabel: 'DOI Link', // optional button label
  * }
  */
 export const PUBLICATIONS_DATA = [];
