@@ -8,6 +8,7 @@ import Skills from './components/Skills';
 import Certifications from './components/Certifications';
 import Publications from './components/Publications';
 import Approach from './components/Approach';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
@@ -137,6 +138,7 @@ export default function App() {
             <Certifications />
             <Publications />
             <Approach />
+            <FAQ />
             <Contact />
             <FinalCTA />
           </>

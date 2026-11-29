@@ -1403,6 +1403,105 @@
 }
 
 /* ==========================================================================
+   FAQ Section
+   ========================================================================== */
+.faq__list {
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq__item {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.faq__item.is-open {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.faq__heading {
+  margin: 0;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 1.5rem);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: clamp(0.88rem, 1.8vw, 1rem);
+  font-weight: 500;
+  color: var(--title-color);
+  line-height: 1.4;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.faq__question:hover {
+  color: var(--first-color);
+}
+
+.faq__item.is-open .faq__question {
+  color: var(--first-color);
+}
+
+.faq__icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  color: var(--first-color);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
+  border-color: var(--glass-border-hover);
+}
+
+.faq__answer-wrap {
+  padding: 0 clamp(1rem, 3vw, 1.5rem) clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.faq__answer-wrap[hidden] {
+  display: none;
+}
+
+.faq__answer {
+  font-size: var(--text-sm);
+  color: var(--text-color);
+  line-height: 1.72;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.9rem;
+}
+
+/* ==========================================================================
    Certifications & Publications Sections
    ========================================================================== */
 .certifications__grid {

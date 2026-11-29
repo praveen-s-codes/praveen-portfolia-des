@@ -182,3 +182,36 @@ export const CONTACT_PURPOSES = [
   'Collaboration',
   'General Inquiry',
 ];
+
+export const FAQ_DATA = [
+  {
+    id: 'faq-services',
+    question: 'What roles and projects are you open to?',
+    answer:
+      'I am open to UI/UX design, frontend web development, freelance projects, internship opportunities, and creative collaborations.',
+  },
+  {
+    id: 'faq-stack',
+    question: 'Which technologies and design tools do you work with?',
+    answer:
+      'For development I work with HTML, CSS, JavaScript, React, Firebase, Git & GitHub, and VS Code. For design and media I use Figma (wireframing and prototyping), Adobe Photoshop, and Adobe Premiere Pro.',
+  },
+  {
+    id: 'faq-education',
+    question: 'What is your current educational background?',
+    answer:
+      'I am pursuing a B.Tech in Information Technology, building strong foundations in software engineering, web technologies, and human-centered interface design.',
+  },
+  {
+    id: 'faq-approach',
+    question: 'How do you approach designing and building a website?',
+    answer:
+      'I start with clarity and user flow in Figma, ensure responsive precision across mobile and desktop viewports, and translate the visual system into clean, maintainable React code.',
+  },
+  {
+    id: 'faq-contact',
+    question: 'How can I download your resume or reach out to you?',
+    answer:
+      'You can download my resume PDF from the Hero or Contact section, connect with me on LinkedIn or GitHub, or click "Let’s Work Together" below to send a message directly.',
+  },
+];
