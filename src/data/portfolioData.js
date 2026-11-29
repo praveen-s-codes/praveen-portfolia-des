@@ -109,6 +109,7 @@ export const SKILLS_DATA = {
     'Git & GitHub',
     'VS Code',
     'Adobe Photoshop',
+    'Adobe Premiere Pro',
     'Antigravity',
   ],
 };
@@ -143,3 +144,41 @@ export const CONTACT_DATA = {
   github: 'https://github.com/praveen-s-codes',
   resumeHref: `${import.meta.env.BASE_URL}resume.pdf`,
 };
+
+/**
+ * Add verified certifications here.
+ * Item shape:
+ * {
+ *   id: 'unique-id',
+ *   title: 'Certificate Title',
+ *   issuer: 'Issuing Organization',
+ *   issueDate: 'Month Year',
+ *   image: `${import.meta.env.BASE_URL}images/certificates/example.jpg`, // optional
+ *   imageAlt: 'Certificate preview', // optional
+ *   credentialUrl: 'https://...', // optional
+ * }
+ */
+export const CERTIFICATIONS_DATA = [];
+
+/**
+ * Add verified publications, articles, or research papers here.
+ * Item shape:
+ * {
+ *   id: 'unique-id',
+ *   title: 'Publication Title',
+ *   description: 'Short summary of the article or paper.',
+ *   date: 'Month Year',
+ *   sourceName: 'Medium / IEEE / Dev.to', // optional
+ *   sourceUrl: 'https://...', // optional
+ * }
+ */
+export const PUBLICATIONS_DATA = [];
+
+export const CONTACT_PURPOSES = [
+  'Freelance Project',
+  'UI/UX Design',
+  'Frontend Development',
+  'Internship Opportunity',
+  'Collaboration',
+  'General Inquiry',
+];

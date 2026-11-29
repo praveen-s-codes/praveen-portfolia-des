@@ -5,8 +5,11 @@ import About from './components/About';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
+import Certifications from './components/Certifications';
+import Publications from './components/Publications';
 import Approach from './components/Approach';
 import Contact from './components/Contact';
+import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import ProjectDetails from './pages/ProjectDetails';
 import Preloader from './components/Preloader';
@@ -131,8 +134,11 @@ export default function App() {
             <Projects onSelectProject={handleSelectProject} />
             <Experience />
             <Skills />
+            <Certifications />
+            <Publications />
             <Approach />
             <Contact />
+            <FinalCTA />
           </>
         )}
       </main>
