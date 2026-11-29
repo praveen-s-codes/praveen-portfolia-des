@@ -228,46 +228,6 @@
   color: var(--first-color);
 }
 
-/* ── Desktop links ── */
-.nav__desktop-links {
-  display: none;
-  align-items: center;
-  gap: clamp(0.9rem, 1.6vw, 1.75rem);
-  flex: 1;
-  justify-content: center;
-}
-
-.nav__link {
-  position: relative;
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-color);
-  padding-block: 0.4rem;
-  white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-editorial);
-}
-
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--first-color), var(--first-color-alt));
-  border-radius: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-base) var(--ease-editorial);
-}
-
-.nav__link:hover { color: var(--title-color); }
-.nav__link.active-link { color: var(--first-color); font-weight: 600; }
-.nav__link:hover::after,
-.nav__link.active-link::after { transform: scaleX(1); }
-
 /* ── Right cluster (theme toggle + hamburger) ── */
 .nav__right {
   display: flex;
@@ -586,7 +546,7 @@
   }
 }
 
-/* Tablet / small desktop: show desktop links, hide hamburger */
+/* Desktop & tablet: keep single clean navbar with hamburger dropdown (no duplicated inline links) */
 @media (min-width: 768px) {
   :root {
     --header-offset: var(--nav-height);
@@ -594,23 +554,6 @@
 
   .nav {
     height: var(--nav-height);
-  }
-
-  .nav__desktop-links {
-    display: flex;
-  }
-
-  /* On desktop the panel is a dropdown, not full-screen overlay — keep hamburger always visible for all-sections panel */
-}
-
-/* On wide screens, reduce gap slightly to avoid overflow with 8 items */
-@media (min-width: 768px) and (max-width: 1100px) {
-  .nav__desktop-links {
-    gap: clamp(0.5rem, 1.2vw, 1.1rem);
-  }
-
-  .nav__link {
-    font-size: 0.7rem;
   }
 }
 

@@ -35,18 +35,6 @@ function IconLocation() {
   );
 }
 
-/* ── Quick Links (all portfolio sections) ─────────────── */
-const FOOTER_NAV = [
-  { id: 'top',            label: 'Home' },
-  { id: 'about',         label: 'About' },
-  { id: 'skills',        label: 'Skills' },
-  { id: 'projects',      label: 'Projects' },
-  { id: 'experience',    label: 'Experience' },
-  { id: 'certifications',label: 'Certifications' },
-  { id: 'publications',  label: 'Publications' },
-  { id: 'contact',       label: 'Contact' },
-];
-
 /* ── Smooth scroll helper ─────────────────────────────── */
 function scrollTo(id) {
   if (id === 'top') {
@@ -113,10 +101,10 @@ export default function Footer() {
           <h3 className="footer__col-heading">Quick Links</h3>
           <nav aria-label="Footer navigation">
             <ul className="footer__nav-list">
-              {FOOTER_NAV.map((item) => (
+              {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={item.href}
                     className="footer__nav-link"
                     onClick={(e) => { e.preventDefault(); scrollTo(item.id); }}
                   >
@@ -148,30 +136,6 @@ export default function Footer() {
                 <span className="footer__contact-icon"><IconLocation /></span>
                 <span>Chennai, Tamil Nadu, India</span>
               </span>
-            </li>
-            <li>
-              <a
-                href={CONTACT_DATA.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer__contact-item"
-                aria-label="LinkedIn profile"
-              >
-                <span className="footer__contact-icon"><IconLinkedIn /></span>
-                <span>linkedin.com/in/praveen-s</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={CONTACT_DATA.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer__contact-item"
-                aria-label="GitHub profile"
-              >
-                <span className="footer__contact-icon"><IconGitHub /></span>
-                <span>github.com/praveen-s-codes</span>
-              </a>
             </li>
           </ul>
         </div>

@@ -76,25 +76,6 @@ export default function Navbar({ activeSection, onSectionClick, theme, onToggleT
           <span className="nav__logo-dot">.</span>
         </a>
 
-        {/* ── Desktop links (hidden on mobile) ── */}
-        <div className="nav__desktop-links" role="list">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                role="listitem"
-                className={`nav__link ${isActive ? 'active-link' : ''}`}
-                aria-current={isActive ? 'location' : undefined}
-                onClick={(e) => handleNavClick(e, item.id)}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </div>
-
         {/* ── Right: theme toggle + hamburger ── */}
         <div className="nav__right">
           <button
