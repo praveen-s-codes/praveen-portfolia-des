@@ -163,14 +163,14 @@
 }
 
 /* ==========================================================================
-   Header & Navigation
+   Header & Navigation — Premium Glassmorphism Redesign
    ========================================================================== */
 .header {
   position: sticky;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 200;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur-strong);
   -webkit-backdrop-filter: var(--glass-blur-strong);
@@ -183,7 +183,9 @@
 }
 
 .header.is-scrolled {
+  background: var(--glass-bg-hover);
   box-shadow: var(--header-shadow);
+  border-color: var(--glass-border-hover);
 }
 
 .header__blob {
@@ -192,52 +194,96 @@
   top: -40px;
   left: 50%;
   transform: translateX(-50%);
-  opacity: 0.25;
+  opacity: 0.2;
+  pointer-events: none;
 }
 
+/* ── Main nav row ── */
 .nav {
-  height: 58px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
   position: relative;
   z-index: 2;
 }
 
-@media (min-width: 768px) {
-  .nav {
-    height: var(--nav-height);
-  }
-}
-
+/* ── Logo ── */
 .nav__logo {
   font-family: var(--font-heading);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--title-color);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+  flex-shrink: 0;
 }
+
+.nav__logo:hover { opacity: 0.8; }
 
 .nav__logo-initial,
 .nav__logo-dot {
   color: var(--first-color);
 }
 
-.nav__actions {
-  display: inline-flex;
+/* ── Desktop links ── */
+.nav__desktop-links {
+  display: none;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.9rem, 1.6vw, 1.75rem);
+  flex: 1;
+  justify-content: center;
 }
 
+.nav__link {
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-color);
+  padding-block: 0.4rem;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--first-color), var(--first-color-alt));
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.nav__link:hover { color: var(--title-color); }
+.nav__link.active-link { color: var(--first-color); font-weight: 600; }
+.nav__link:hover::after,
+.nav__link.active-link::after { transform: scaleX(1); }
+
+/* ── Right cluster (theme toggle + hamburger) ── */
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* ── Theme toggle ── */
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 0.5rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 0.6rem;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -253,133 +299,301 @@
 .theme-toggle-btn:hover {
   border-color: var(--glass-border-hover);
   background: var(--glass-bg-hover);
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.05);
 }
 
 .theme-toggle-icon {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1;
+  display: block;
 }
 
-.nav__menu {
-  display: none;
-}
-
-.nav__list {
-  display: flex;
+/* ── Hamburger button ── */
+.nav__hamburger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 1.75rem;
-}
-
-.nav__link {
-  position: relative;
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-color);
-  padding-block: 0.35rem;
-  transition: color var(--duration-fast) var(--ease-editorial);
-}
-
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background-color: var(--first-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-fast) var(--ease-editorial);
-}
-
-.nav__link:hover,
-.nav__link.active-link {
-  color: var(--title-color);
-}
-
-.nav__link:hover::after,
-.nav__link.active-link::after {
-  transform: scaleX(1);
-}
-
-/* Mobile Navigation Bar (< 768px) */
-.nav__mobile {
-  border-top: 1px solid var(--glass-border);
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 0.6rem;
   background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
+}
+
+.nav__hamburger:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+.nav__hamburger.is-open {
+  background: var(--glass-bg-hover);
+  border-color: var(--first-color);
+}
+
+.hamburger__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--title-color);
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial),
+    width var(--duration-base) var(--ease-editorial);
+  transform-origin: center;
+}
+
+/* Animate into X */
+.nav__hamburger.is-open .hamburger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav__hamburger.is-open .hamburger__bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav__hamburger.is-open .hamburger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Navigation panel (dropdown / overlay) ── */
+.nav__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: var(--gutter);
+  width: min(320px, calc(100vw - 2 * var(--gutter)));
+  background: var(--glass-bg-hover);
   backdrop-filter: var(--glass-blur-strong);
   -webkit-backdrop-filter: var(--glass-blur-strong);
-  box-shadow: 0 -4px 24px rgba(90,60,200,0.12);
+  border: 1px solid var(--glass-border-hover);
+  border-radius: 1.25rem;
+  box-shadow:
+    var(--glass-shadow-hover),
+    0 0 0 1px rgba(140, 110, 255, 0.06) inset;
+  overflow: hidden;
+  padding: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity var(--duration-base) var(--ease-editorial),
+    transform var(--duration-base) var(--ease-editorial);
+  z-index: 300;
 }
 
-.nav__mobile-list {
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel { transform: none; transition: opacity var(--duration-fast) linear; }
+}
+
+.nav__panel--open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Panel list */
+.nav__panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.25rem 0;
+}
+
+.nav__panel-item {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity var(--duration-base) var(--ease-editorial),
+    transform var(--duration-base) var(--ease-editorial);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.nav__panel--open .nav__panel-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel-item { opacity: 1; transform: none; transition: none; }
+}
+
+.nav__panel-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav__mobile-list::-webkit-scrollbar {
-  display: none;
-}
-
-.nav__mobile-item {
-  flex: 1 0 auto;
-  text-align: center;
-}
-
-.nav__mobile-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 42px;
-  padding-inline: 0.4rem;
-  white-space: nowrap;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  color: var(--text-color);
   font-family: var(--font-heading);
-  font-size: clamp(0.68rem, 2.6vw, 0.78rem);
+  font-size: 0.82rem;
   font-weight: 500;
-  color: var(--text-color-light);
-  transition: color var(--duration-fast) var(--ease-editorial);
+  letter-spacing: 0.03em;
+  transition:
+    background var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform 180ms var(--ease-editorial);
 }
 
-.nav__mobile-link.active-link {
+.nav__panel-link:hover {
+  background: var(--glass-bg);
+  color: var(--title-color);
+  transform: translateX(3px);
+}
+
+.nav__panel-link.active-link {
+  background: rgba(140, 110, 255, 0.14);
+  color: var(--first-color);
+  font-weight: 600;
+}
+
+.nav__panel-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--first-color);
+  opacity: 0.65;
+  flex-shrink: 0;
+  min-width: 20px;
+  letter-spacing: 0.06em;
+}
+
+.nav__panel-label {
+  flex: 1;
+}
+
+.nav__panel-arrow {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  color: var(--first-color);
+  transition: opacity var(--duration-fast) var(--ease-editorial), transform 180ms var(--ease-editorial);
+  flex-shrink: 0;
+}
+
+.nav__panel-link:hover .nav__panel-arrow,
+.nav__panel-link.active-link .nav__panel-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Panel footer */
+.nav__panel-footer {
+  border-top: 1px solid var(--glass-border);
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.9rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-editorial);
+  transition-delay: 240ms;
+}
+
+.nav__panel--open .nav__panel-footer { opacity: 1; }
+
+.nav__panel-brand {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: var(--title-color);
 }
 
-.nav__mobile-link::after {
-  content: '';
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--first-color);
-  transform: scaleX(0);
-  transition: transform 220ms var(--ease-editorial);
+.nav__panel-tagline {
+  font-size: 0.68rem;
+  color: var(--text-color-light);
+  letter-spacing: 0.04em;
 }
 
-.nav__mobile-link.active-link::after {
-  transform: scaleX(1);
+/* ── Full-screen backdrop (mobile) ── */
+.nav__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(0, 0, 10, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-editorial);
 }
 
+.nav__backdrop--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__backdrop { transition: opacity var(--duration-fast) linear; }
+}
+
+/* ── Responsive breakpoints ── */
+/* Mobile: show hamburger always, hide desktop links */
+@media (max-width: 767px) {
+  :root {
+    --header-offset: 72px;
+  }
+
+  .nav {
+    height: 60px;
+  }
+
+  /* Full-width panel on mobile */
+  .nav__panel {
+    right: 0;
+    left: 0;
+    top: calc(100% + 4px);
+    width: 100%;
+    border-radius: 0 0 1.25rem 1.25rem;
+    border-top: none;
+  }
+}
+
+/* Tablet / small desktop: show desktop links, hide hamburger */
 @media (min-width: 768px) {
   :root {
     --header-offset: var(--nav-height);
   }
 
-  .nav__menu {
-    display: block;
+  .nav {
+    height: var(--nav-height);
   }
 
-  .nav__mobile {
-    display: none;
+  .nav__desktop-links {
+    display: flex;
   }
+
+  /* On desktop the panel is a dropdown, not full-screen overlay — keep hamburger always visible for all-sections panel */
+}
+
+/* On wide screens, reduce gap slightly to avoid overflow with 8 items */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .nav__desktop-links {
+    gap: clamp(0.5rem, 1.2vw, 1.1rem);
+  }
+
+  .nav__link {
+    font-size: 0.7rem;
+  }
+}
+
+/* Hide nav__mobile old styles - not used in new Navbar */
+.nav__mobile,
+.nav__mobile-list,
+.nav__mobile-item,
+.nav__mobile-link {
+  display: none !important;
 }
 
 /* ==========================================================================

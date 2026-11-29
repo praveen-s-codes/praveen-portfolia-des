@@ -18,7 +18,7 @@ import { PROJECTS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
-const SECTION_IDS = ['top', 'about', 'projects', 'experience', 'skills', 'contact'];
+const SECTION_IDS = ['top', 'about', 'skills', 'projects', 'experience', 'certifications', 'publications', 'contact'];
 
 function getProjectFromHash() {
   const match = window.location.hash.match(/^#\/projects\/(.+)$/);

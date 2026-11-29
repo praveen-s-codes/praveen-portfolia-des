@@ -1,10 +1,12 @@
 export const NAV_ITEMS = [
-  { id: 'top', label: 'Home', href: '#top' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'top',           label: 'Home',          href: '#top' },
+  { id: 'about',         label: 'About',         href: '#about' },
+  { id: 'skills',        label: 'Skills',        href: '#skills' },
+  { id: 'projects',      label: 'Projects',      href: '#projects' },
+  { id: 'experience',    label: 'Experience',    href: '#experience' },
+  { id: 'certifications',label: 'Certifications',href: '#certifications' },
+  { id: 'publications',  label: 'Publications',  href: '#publications' },
+  { id: 'contact',       label: 'Contact',       href: '#contact' },
 ];
 
 export const HERO_DATA = {
