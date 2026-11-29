@@ -174,6 +174,15 @@ export const CERTIFICATIONS_DATA = [
     imageAlt: 'Certificate of Presentation at International Conference on Cognitive Informatics Engineering and Technology 2026',
     downloadName: 'ICCIET-2026-Presentation-Certificate-Praveen-S.jpg',
   },
+  {
+    id: 'sparktech-uiux-internship-2026',
+    title: 'Internship Certificate — UI/UX Designer',
+    issuer: 'SparkTech Digital Marketing Agency',
+    issueDate: '08 July 2026',
+    previewImage: `${import.meta.env.BASE_URL}assets/certificates/sparktech-uiux-internship-certificate.jpg`,
+    imageAlt: 'Certificate of Internship as UI/UX Designer at SparkTech Digital Marketing Agency',
+    downloadName: 'SparkTech-UIUX-Internship-Certificate-Praveen-S.jpg',
+  },
 ];
 
 /**
