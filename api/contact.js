@@ -77,7 +77,16 @@ export default async function handler(req, res) {
     });
   }
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  let body = {};
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body || '{}');
+    } catch {
+      return res.status(400).json({ error: 'Invalid request payload.' });
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    body = req.body;
+  }
 
   // Honeypot spam check
   if (typeof body.company === 'string' && body.company.trim().length > 0) {
@@ -105,9 +114,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Message must be between 10 and 3000 characters.' });
   }
 
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>';
+  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+  const receiverEmail = (process.env.CONTACT_RECEIVER_EMAIL || '').trim();
+  const fromEmail =
+    (process.env.CONTACT_FROM_EMAIL || '').trim() ||
+    'Portfolio Contact <onboarding@resend.dev>';
 
   if (!resendApiKey || !receiverEmail) {
     return res.status(503).json({
