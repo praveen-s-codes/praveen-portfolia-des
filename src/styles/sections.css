@@ -308,38 +308,36 @@
   display: block;
 }
 
-/* ── Hamburger button ── */
+/* ── Hamburger button — solid accent color, clearly visible ── */
 .nav__hamburger {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 38px;
-  height: 38px;
-  border-radius: 0.6rem;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  width: 40px;
+  height: 40px;
+  border-radius: 0.65rem;
+  background: var(--first-color);           /* solid brand purple */
+  border: 1.5px solid var(--first-color-alt);
+  box-shadow: 0 2px 12px rgba(140, 110, 255, 0.35);
   cursor: pointer;
   padding: 0;
   transition:
     background var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial),
-    transform 200ms var(--ease-editorial);
+    transform 200ms var(--ease-editorial),
+    box-shadow 200ms var(--ease-editorial);
 }
 
 .nav__hamburger:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
-  transform: translateY(-1px);
+  background: var(--first-color-alt);
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 18px rgba(140, 110, 255, 0.5);
 }
 
 .nav__hamburger.is-open {
-  background: var(--glass-bg-hover);
-  border-color: var(--first-color);
+  background: var(--first-color-alt);
+  box-shadow: 0 4px 20px rgba(140, 110, 255, 0.55);
 }
 
 .hamburger__bar {
@@ -347,11 +345,10 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--title-color);
+  background: #ffffff;                      /* always white on colored bg */
   transition:
     transform var(--duration-base) var(--ease-editorial),
-    opacity var(--duration-fast) var(--ease-editorial),
-    width var(--duration-base) var(--ease-editorial);
+    opacity var(--duration-fast) var(--ease-editorial);
   transform-origin: center;
 }
 
@@ -367,22 +364,21 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ── Navigation panel (dropdown / overlay) ── */
+/* ── Navigation panel — solid opaque, premium, roomy ── */
 .nav__panel {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: var(--gutter);
-  width: min(320px, calc(100vw - 2 * var(--gutter)));
-  background: var(--glass-bg-hover);
-  backdrop-filter: var(--glass-blur-strong);
-  -webkit-backdrop-filter: var(--glass-blur-strong);
-  border: 1px solid var(--glass-border-hover);
+  width: min(280px, calc(100vw - 2 * var(--gutter)));
+  /* Solid dark card — no see-through, no congestion */
+  background: hsl(240, 12%, 10%);
+  border: 1px solid rgba(140, 110, 255, 0.28);
   border-radius: 1.25rem;
   box-shadow:
-    var(--glass-shadow-hover),
-    0 0 0 1px rgba(140, 110, 255, 0.06) inset;
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(140, 110, 255, 0.08) inset;
   overflow: hidden;
-  padding: 0.75rem;
+  padding: 1rem;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-10px) scale(0.97);
@@ -391,6 +387,15 @@
     opacity var(--duration-base) var(--ease-editorial),
     transform var(--duration-base) var(--ease-editorial);
   z-index: 300;
+}
+
+/* Light mode panel — solid white card */
+[data-theme='light'] .nav__panel {
+  background: #ffffff;
+  border-color: rgba(140, 110, 255, 0.22);
+  box-shadow:
+    0 20px 50px rgba(20, 20, 50, 0.14),
+    0 0 0 1px rgba(140, 110, 255, 0.07) inset;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,12 +408,12 @@
   transform: translateY(0) scale(1);
 }
 
-/* Panel list */
+/* Panel list — more spacious, less congested */
 .nav__panel-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 0.25rem 0;
+  gap: 3px;
+  padding: 0.3rem 0;
 }
 
 .nav__panel-item {
@@ -432,40 +437,52 @@
 .nav__panel-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0.9rem;
+  gap: 0.85rem;
+  padding: 0.78rem 1rem;          /* more vertical breathing room */
   border-radius: 0.75rem;
-  color: var(--text-color);
+  color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   transition:
     background var(--duration-fast) var(--ease-editorial),
     color var(--duration-fast) var(--ease-editorial),
     transform 180ms var(--ease-editorial);
 }
 
+[data-theme='light'] .nav__panel-link {
+  color: var(--text-color);
+}
+
 .nav__panel-link:hover {
-  background: var(--glass-bg);
+  background: rgba(140, 110, 255, 0.14);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+[data-theme='light'] .nav__panel-link:hover {
   color: var(--title-color);
-  transform: translateX(3px);
 }
 
 .nav__panel-link.active-link {
-  background: rgba(140, 110, 255, 0.14);
-  color: var(--first-color);
+  background: rgba(140, 110, 255, 0.22);
+  color: var(--first-color-light);
   font-weight: 600;
 }
 
+[data-theme='light'] .nav__panel-link.active-link {
+  color: var(--first-color);
+}
+
 .nav__panel-num {
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   font-weight: 700;
   color: var(--first-color);
-  opacity: 0.65;
+  opacity: 0.8;
   flex-shrink: 0;
   min-width: 20px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .nav__panel-label {
@@ -489,12 +506,12 @@
 
 /* Panel footer */
 .nav__panel-footer {
-  border-top: 1px solid var(--glass-border);
-  margin-top: 0.5rem;
-  padding: 0.75rem 0.9rem 0.25rem;
+  border-top: 1px solid rgba(140, 110, 255, 0.2);
+  margin-top: 0.6rem;
+  padding: 0.85rem 1rem 0.4rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   opacity: 0;
   transition: opacity var(--duration-slow) var(--ease-editorial);
   transition-delay: 240ms;
@@ -507,13 +524,21 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='light'] .nav__panel-brand {
   color: var(--title-color);
 }
 
 .nav__panel-tagline {
   font-size: 0.68rem;
-  color: var(--text-color-light);
+  color: rgba(255, 255, 255, 0.4);
   letter-spacing: 0.04em;
+}
+
+[data-theme='light'] .nav__panel-tagline {
+  color: var(--text-color-light);
 }
 
 /* ── Full-screen backdrop (mobile) ── */
@@ -549,7 +574,7 @@
     height: 60px;
   }
 
-  /* Full-width panel on mobile */
+  /* Full-width panel on mobile — solid, clean */
   .nav__panel {
     right: 0;
     left: 0;
@@ -557,6 +582,7 @@
     width: 100%;
     border-radius: 0 0 1.25rem 1.25rem;
     border-top: none;
+    padding: 0.75rem 1rem 1rem;
   }
 }
 
