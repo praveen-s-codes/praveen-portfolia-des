@@ -68,6 +68,7 @@ export default function Projects({ onSelectProject }) {
                   alt={project.imageAlt}
                   className="projects__img"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </article>

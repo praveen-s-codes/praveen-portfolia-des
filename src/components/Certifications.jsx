@@ -195,6 +195,7 @@ export default function Certifications() {
                           alt={cert.imageAlt || `${cert.title} certificate preview`}
                           className="cert__image"
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <iframe

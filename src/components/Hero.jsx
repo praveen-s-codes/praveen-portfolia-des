@@ -43,6 +43,7 @@ export default function Hero() {
               alt={HERO_DATA.profileAlt}
               className="home__profile"
               loading="eager"
+              decoding="async"
             />
           </div>
         </div>

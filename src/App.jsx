@@ -15,7 +15,6 @@ import Footer from './components/Footer';
 import ProjectDetails from './pages/ProjectDetails';
 import Preloader from './components/Preloader';
 import { PROJECTS } from './data/portfolioData';
-import { useActiveSection } from './hooks/useActiveSection';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
 const SECTION_IDS = ['top', 'about', 'skills', 'projects', 'experience', 'certifications', 'publications', 'contact'];
@@ -40,7 +39,6 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(getProjectFromHash);
   const [theme, setTheme] = useState(getInitialTheme);
   const [loading, setLoading] = useState(true);
-  const activeSection = useActiveSection(selectedProject ? [] : SECTION_IDS);
 
   useScrollReveal(selectedProject ? selectedProject.id : 'single-page');
 
@@ -114,7 +112,8 @@ export default function App() {
       </a>
 
       <Navbar
-        activeSection={selectedProject ? 'projects' : activeSection}
+        sectionIds={SECTION_IDS}
+        isProjectPage={Boolean(selectedProject)}
         onSectionClick={handleSectionClick}
         theme={theme}
         onToggleTheme={handleToggleTheme}

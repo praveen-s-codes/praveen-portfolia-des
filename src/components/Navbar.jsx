@@ -1,18 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV_ITEMS } from '../data/portfolioData';
+import { useActiveSection } from '../hooks/useActiveSection';
 
-export default function Navbar({ activeSection, onSectionClick, theme, onToggleTheme }) {
+const EMPTY_IDS = [];
+
+export default function Navbar({
+  sectionIds = EMPTY_IDS,
+  isProjectPage = false,
+  onSectionClick,
+  theme,
+  onToggleTheme,
+}) {
+  const trackedSection = useActiveSection(isProjectPage ? EMPTY_IDS : sectionIds);
+  const activeSection = isProjectPage ? 'projects' : trackedSection;
+
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
+  const scrolledRef = useRef(false);
 
-  /* ── Scroll detection ── */
+  /* ── Scroll detection (rAF-throttled, avoids extra updates) ── */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const next = window.scrollY > 24;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   /* ── Close menu on outside click ── */

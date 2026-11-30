@@ -25,6 +25,7 @@ export default function About() {
               height={768}
               className="about__profile"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

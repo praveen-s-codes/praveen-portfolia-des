@@ -14,7 +14,7 @@ html {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -22,7 +22,7 @@ body {
   color: var(--text-color);
   font-size: var(--text-base);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition:
     background-color 280ms var(--ease-editorial),
     color 280ms var(--ease-editorial);
@@ -111,6 +111,7 @@ ul {
 .section {
   position: relative;
   padding-block: var(--section-space);
+  contain: layout style;
 }
 
 .section__title {
@@ -123,28 +124,29 @@ ul {
   color: var(--first-color);
 }
 
-/* Signature Ambient Blob Glow */
+/* Signature Ambient Blob Glow (zero-cost radial gradient instead of GPU blur filter) */
 .blob-animate {
-  width: 140px;
-  height: 140px;
-  background: linear-gradient(180deg, var(--first-color-alt) 20%, var(--first-color-light) 100%);
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle,
+    hsla(var(--hue), 72%, 64%, 0.44) 0%,
+    hsla(var(--hue), 70%, 56%, 0.16) 46%,
+    transparent 72%
+  );
   border-radius: 50%;
   position: absolute;
-  filter: blur(45px);
-  opacity: 0.42;
   z-index: 0;
   pointer-events: none;
-  animation: animateBlob 8s linear infinite;
 }
 
 [data-theme='light'] .blob-animate {
-  opacity: 0.22;
-}
-
-@keyframes animateBlob {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.06); }
-  100% { transform: rotate(360deg) scale(1); }
+  background: radial-gradient(
+    circle,
+    hsla(var(--hue), 68%, 58%, 0.24) 0%,
+    hsla(var(--hue), 64%, 52%, 0.08) 48%,
+    transparent 72%
+  );
 }
 
 /* Buttons */
