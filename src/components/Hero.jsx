@@ -1,8 +1,9 @@
 import { CONTACT_DATA, HERO_DATA } from '../data/portfolioData';
 import SplitText from './SplitText';
+import StarCtaButton from './StarCtaButton';
 import { IconDownload, IconGitHub, IconLinkedIn, IconMail } from './Icons';
 
-export default function Hero({ introReady = true }) {
+export default function Hero({ introReady = true, theme = 'dark' }) {
   return (
     <section id="top" className="home section" aria-labelledby="hero-heading">
       <div className="home__shadow" aria-hidden="true" />
@@ -38,17 +39,19 @@ export default function Hero({ introReady = true }) {
           <p className="home__intro">{HERO_DATA.intro}</p>
 
           <div className="home__actions">
-            <a href="#projects" className="button">
+            <StarCtaButton as="a" href="#projects" theme={theme} variant="primary">
               View My Work <span aria-hidden="true">→</span>
-            </a>
-            <a
+            </StarCtaButton>
+            <StarCtaButton
+              as="a"
               href={HERO_DATA.resumeHref}
               download="Praveen_Resume.pdf"
-              className="button button--ghost"
+              theme={theme}
+              variant="secondary"
             >
               <IconDownload size={15} />
               Download Resume
-            </a>
+            </StarCtaButton>
           </div>
         </div>
 

@@ -131,17 +131,17 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero introReady={!loading} />
+            <Hero introReady={!loading} theme={theme} />
             <About />
-            <Projects onSelectProject={handleSelectProject} />
+            <Projects onSelectProject={handleSelectProject} theme={theme} />
             <Experience />
             <Skills />
             <Certifications />
             <Publications />
             <Approach />
             <FAQ />
-            <Contact />
-            <FinalCTA />
+            <Contact theme={theme} />
+            <FinalCTA theme={theme} />
           </>
         )}
       </main>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CONTACT_DATA } from '../data/portfolioData';
+import StarCtaButton from './StarCtaButton';
 
-export default function Contact() {
+export default function Contact({ theme = 'dark' }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -27,9 +28,9 @@ export default function Contact() {
             <p className="contact__subtext">{CONTACT_DATA.subtext}</p>
 
             <div className="contact__actions">
-              <a href={`mailto:${CONTACT_DATA.email}`} className="button">
+              <StarCtaButton as="a" href={`mailto:${CONTACT_DATA.email}`} theme={theme} variant="primary">
                 Send Email <span aria-hidden="true">→</span>
-              </a>
+              </StarCtaButton>
               <button
                 type="button"
                 className="button button--ghost"

@@ -1,6 +1,7 @@
 import { PROJECTS } from '../data/portfolioData';
+import StarCtaButton from './StarCtaButton';
 
-export default function Projects({ onSelectProject }) {
+export default function Projects({ onSelectProject, theme = 'dark' }) {
   return (
     <section id="projects" className="projects section" aria-labelledby="projects-heading">
       <div className="container">
@@ -43,22 +44,25 @@ export default function Projects({ onSelectProject }) {
 
                 <div className="projects__actions">
                   {project.liveUrl && (
-                    <a
+                    <StarCtaButton
+                      as="a"
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="button"
+                      theme={theme}
+                      variant="primary"
                     >
                       View Project <span aria-hidden="true">↗</span>
-                    </a>
+                    </StarCtaButton>
                   )}
-                  <button
-                    type="button"
-                    className="button button--ghost"
+                  <StarCtaButton
+                    as="button"
+                    theme={theme}
+                    variant="secondary"
                     onClick={() => onSelectProject(project)}
                   >
                     Case Study <span aria-hidden="true">→</span>
-                  </button>
+                  </StarCtaButton>
                 </div>
               </div>
 

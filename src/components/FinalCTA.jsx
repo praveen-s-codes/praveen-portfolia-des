@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import ContactForm from './ContactForm';
+import StarCtaButton from './StarCtaButton';
 
-export default function FinalCTA() {
+export default function FinalCTA({ theme = 'dark' }) {
   const [formOpen, setFormOpen] = useState(false);
   const formWrapperRef = useRef(null);
 
@@ -32,15 +33,19 @@ export default function FinalCTA() {
             </p>
 
             {!formOpen ? (
-              <button
-                type="button"
-                className="button final-cta__btn"
+              <StarCtaButton
+                as="button"
+                className="final-cta__btn"
                 onClick={handleOpenForm}
                 aria-expanded={formOpen}
                 aria-controls="visitor-contact-form"
+                theme={theme}
+                variant="primary"
+                stars={2}
+                radius={12}
               >
                 Let&apos;s Work Together <span aria-hidden="true">→</span>
-              </button>
+              </StarCtaButton>
             ) : (
               <button
                 type="button"
