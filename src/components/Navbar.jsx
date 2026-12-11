@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV_ITEMS } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { IconArrowRight, IconMoon, IconSun } from './Icons';
 
 const EMPTY_IDS = [];
 
@@ -116,7 +117,7 @@ export default function Navbar({
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             <span className="theme-toggle-icon" aria-hidden="true">
-              {theme === 'dark' ? '🌙' : '☀️'}
+              {theme === 'dark' ? <IconMoon size={18} /> : <IconSun size={18} />}
             </span>
           </button>
 
@@ -165,9 +166,7 @@ export default function Navbar({
                   >
                     <span className="nav__panel-num">0{i + 1}</span>
                     <span className="nav__panel-label">{item.label}</span>
-                    <svg className="nav__panel-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                    <IconArrowRight size={15} className="nav__panel-arrow" />
                   </a>
                 </li>
               );

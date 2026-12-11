@@ -1,31 +1,40 @@
 :root {
-  /* Dark Mode (Default — Reference Obsidian & Purple) */
-  --hue: 255;
-  --first-color: hsl(var(--hue), 60%, 64%);
-  --first-color-alt: hsl(var(--hue), 80%, 56%);
-  --first-color-light: hsl(var(--hue), 60%, 74%);
-  --title-color: hsl(240, 8%, 95%);
-  --text-color: hsl(240, 8%, 70%);
-  --text-color-light: hsl(240, 8%, 50%);
-  --body-color: hsl(240, 100%, 2%);
-  --container-color: hsl(240, 8%, 6%);
-  --surface-elevated: hsl(240, 8%, 9%);
-  --header-bg: rgba(0, 0, 10, 0.86);
-  --border-subtle: rgba(241, 241, 244, 0.09);
-  --border-strong: rgba(241, 241, 244, 0.18);
-  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  --header-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  /* ========================================================================
+     60 / 30 / 10 Color System — Sunset Beach Party (#4F6D7A · #E8DAB2 · #DD6E42)
+     Dark Mode (Default):
+       60% Dominant Base: Deep Slate Teal (#152026 / #1D2C34)
+       30% Secondary Surface & Typography: Slate Teal (#4F6D7A) & Sand Cream (#E8DAB2)
+       10% Accent: Sunset Terracotta (#DD6E42)
+     ======================================================================== */
+  --hue: 17;
+  --first-color: #DD6E42;
+  --first-color-alt: #C6572B;
+  --first-color-light: #EA906C;
+  --secondary-color: #4F6D7A;
+  --sand-color: #E8DAB2;
 
-  /* Glassmorphism (GPU-friendly translucent surfaces) */
-  --glass-bg: rgba(15, 15, 32, 0.84);
-  --glass-bg-hover: rgba(22, 22, 46, 0.94);
-  --glass-border: rgba(140, 110, 255, 0.2);
-  --glass-border-hover: rgba(140, 110, 255, 0.44);
+  --title-color: #E8DAB2;
+  --text-color: #D4CAB0;
+  --text-color-light: #93ACB8;
+  --body-color: #152026;
+  --container-color: #1D2C34;
+  --surface-elevated: #263943;
+  --header-bg: rgba(21, 32, 38, 0.90);
+  --border-subtle: rgba(232, 218, 178, 0.12);
+  --border-strong: rgba(79, 109, 122, 0.45);
+  --card-shadow: 0 20px 50px rgba(7, 13, 17, 0.52);
+  --header-shadow: 0 8px 28px rgba(7, 13, 17, 0.45);
+
+  /* Translucent Surfaces (GPU-friendly, preserves 60/30/10 hierarchy) */
+  --glass-bg: rgba(29, 44, 52, 0.86);
+  --glass-bg-hover: rgba(38, 57, 67, 0.94);
+  --glass-border: rgba(79, 109, 122, 0.42);
+  --glass-border-hover: rgba(221, 110, 66, 0.56);
   --glass-blur: blur(10px);
   --glass-blur-strong: blur(12px);
-  --glass-shadow: 0 8px 24px rgba(90, 60, 200, 0.14), 0 2px 8px rgba(0, 0, 0, 0.35);
-  --glass-shadow-hover: 0 14px 36px rgba(90, 60, 200, 0.24), 0 4px 12px rgba(0, 0, 0, 0.42);
-  --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 100%);
+  --glass-shadow: 0 8px 24px rgba(7, 13, 17, 0.34), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --glass-shadow-hover: 0 14px 36px rgba(221, 110, 66, 0.18), 0 4px 12px rgba(7, 13, 17, 0.4);
+  --glass-shine: linear-gradient(135deg, rgba(232, 218, 178, 0.08) 0%, rgba(232, 218, 178, 0.01) 100%);
 
   /* Typography */
   --font-heading: 'Unbounded', system-ui, -apple-system, sans-serif;
@@ -39,7 +48,7 @@
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: clamp(1.65rem, 3vw, 2.35rem);
-  --text-hero: clamp(2.15rem, 4.8vw, 3.5rem);
+  --text-hero: clamp(1.75rem, 5.2vw, 3.5rem);
 
   /* Spacing & Layout */
   --container-max: 1140px;
@@ -56,29 +65,36 @@
 }
 
 [data-theme='light'] {
-  --first-color: hsl(var(--hue), 58%, 54%);
-  --first-color-alt: hsl(var(--hue), 66%, 46%);
-  --first-color-light: hsl(var(--hue), 65%, 72%);
-  --title-color: #14141A;
-  --text-color: #464655;
-  --text-color-light: #6B6B7B;
-  --body-color: #F8F7FC;
-  --container-color: #FFFFFF;
-  --surface-elevated: #F1EFF8;
-  --header-bg: rgba(248, 247, 252, 0.9);
-  --border-subtle: rgba(20, 20, 26, 0.1);
-  --border-strong: rgba(20, 20, 26, 0.2);
-  --card-shadow: 0 16px 40px rgba(20, 20, 26, 0.08);
-  --header-shadow: 0 8px 24px rgba(20, 20, 26, 0.08);
+  /* Light Mode:
+       60% Dominant Base: Warm Sand Cream (#EFE4C4 / #E8DAB2 / #FAF5E7)
+       30% Secondary Structure & Typography: Slate Teal (#4F6D7A / #2B404A)
+       10% Accent: Sunset Terracotta (#DD6E42) */
+  --first-color: #DD6E42;
+  --first-color-alt: #C25328;
+  --first-color-light: #EA8F69;
+  --secondary-color: #4F6D7A;
+  --sand-color: #E8DAB2;
 
-  /* Glassmorphism – Light */
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-bg-hover: rgba(255, 255, 255, 0.96);
-  --glass-border: rgba(140, 110, 255, 0.2);
-  --glass-border-hover: rgba(120, 80, 220, 0.4);
+  --title-color: #263A43;
+  --text-color: #3C545F;
+  --text-color-light: #4F6D7A;
+  --body-color: #EFE4C4;
+  --container-color: #FAF5E7;
+  --surface-elevated: #E8DAB2;
+  --header-bg: rgba(239, 228, 196, 0.92);
+  --border-subtle: rgba(79, 109, 122, 0.22);
+  --border-strong: rgba(79, 109, 122, 0.38);
+  --card-shadow: 0 16px 40px rgba(43, 64, 74, 0.10);
+  --header-shadow: 0 8px 24px rgba(43, 64, 74, 0.10);
+
+  /* Translucent Surfaces – Light */
+  --glass-bg: rgba(250, 245, 231, 0.88);
+  --glass-bg-hover: rgba(255, 252, 244, 0.96);
+  --glass-border: rgba(79, 109, 122, 0.28);
+  --glass-border-hover: rgba(221, 110, 66, 0.55);
   --glass-blur: blur(10px);
   --glass-blur-strong: blur(12px);
-  --glass-shadow: 0 8px 24px rgba(100, 70, 220, 0.08), 0 2px 8px rgba(20, 20, 26, 0.06);
-  --glass-shadow-hover: 0 14px 36px rgba(100, 70, 220, 0.14), 0 4px 12px rgba(20, 20, 26, 0.09);
-  --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.22) 100%);
+  --glass-shadow: 0 8px 24px rgba(79, 109, 122, 0.12), 0 2px 8px rgba(43, 64, 74, 0.06);
+  --glass-shadow-hover: 0 14px 36px rgba(221, 110, 66, 0.16), 0 4px 12px rgba(43, 64, 74, 0.10);
+  --glass-shine: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 218, 178, 0.22) 100%);
 }

@@ -14,6 +14,7 @@ import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import ProjectDetails from './pages/ProjectDetails';
 import Preloader from './components/Preloader';
+import BackgroundAnimation from './components/BackgroundAnimation';
 import { PROJECTS } from './data/portfolioData';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -44,7 +45,7 @@ export default function App() {
 
   // Hide preloader after animation completes (2.8s fade-out starts + 0.5s duration)
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 3400);
+    const timer = setTimeout(() => setLoading(false), 3300);
     return () => clearTimeout(timer);
   }, []);
 
@@ -106,6 +107,7 @@ export default function App() {
   return (
     <div className={`page-shell${loading ? ' page-shell--loading' : ''}`}>
       {loading && <Preloader />}
+      <BackgroundAnimation theme={theme} />
 
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -129,7 +131,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero />
+            <Hero introReady={!loading} />
             <About />
             <Projects onSelectProject={handleSelectProject} />
             <Experience />
