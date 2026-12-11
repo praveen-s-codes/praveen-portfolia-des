@@ -2,30 +2,30 @@ import { useEffect, useRef } from 'react';
 
 const DARK_PALETTE = {
   orbs: [
-    { r: 79, g: 109, b: 122, alpha: 0.24 },   // 30% Slate Teal (#4F6D7A)
-    { r: 221, g: 110, b: 66, alpha: 0.13 },   // 10% Terracotta (#DD6E42)
-    { r: 232, g: 218, b: 178, alpha: 0.08 },  // Sand Cream (#E8DAB2)
+    { r: 13, g: 59, b: 102, alpha: 0.38 },    // 60/30 Royal Navy (#0D3B66)
+    { r: 244, g: 211, b: 94, alpha: 0.10 },   // 10% Sunshine Yellow (#F4D35E)
+    { r: 250, g: 240, b: 202, alpha: 0.08 },  // Soft Cream (#FAF0CA)
   ],
-  dotColor: '232, 218, 178',
-  lineColor: '79, 109, 122',
-  dotAlphaMin: 0.22,
-  dotAlphaMax: 0.65,
-  lineAlpha: 0.2,
-  cursorLineAlpha: 0.34,
+  dotColor: '250, 240, 202',
+  lineColor: '244, 211, 94',
+  dotAlphaMin: 0.2,
+  dotAlphaMax: 0.62,
+  lineAlpha: 0.14,
+  cursorLineAlpha: 0.32,
 };
 
 const LIGHT_PALETTE = {
   orbs: [
-    { r: 79, g: 109, b: 122, alpha: 0.16 },   // 30% Slate Teal (#4F6D7A)
-    { r: 221, g: 110, b: 66, alpha: 0.12 },   // 10% Terracotta (#DD6E42)
-    { r: 232, g: 218, b: 178, alpha: 0.24 },  // 60% Warm Sand (#E8DAB2)
+    { r: 244, g: 211, b: 94, alpha: 0.26 },   // 10% Sunshine Yellow (#F4D35E)
+    { r: 13, g: 59, b: 102, alpha: 0.11 },    // 30% Royal Navy (#0D3B66)
+    { r: 255, g: 251, b: 232, alpha: 0.32 },  // 60% Cream (#FAF0CA)
   ],
-  dotColor: '79, 109, 122',
-  lineColor: '221, 110, 66',
-  dotAlphaMin: 0.2,
-  dotAlphaMax: 0.5,
-  lineAlpha: 0.12,
-  cursorLineAlpha: 0.24,
+  dotColor: '13, 59, 102',
+  lineColor: '13, 59, 102',
+  dotAlphaMin: 0.18,
+  dotAlphaMax: 0.45,
+  lineAlpha: 0.1,
+  cursorLineAlpha: 0.22,
 };
 
 function createParticles(width, height) {

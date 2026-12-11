@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#1D2C34" />
+  <rect width="64" height="64" fill="#0D3B66" />
   <text
     x="14"
     y="45"
     font-family="Space Grotesk, system-ui, sans-serif"
     font-size="38"
     font-weight="700"
-    fill="#E8DAB2"
+    fill="#FAF0CA"
   >
     P
   </text>
-  <circle cx="48" cy="43" r="4.5" fill="#DD6E42" />
+  <circle cx="48" cy="43" r="4.5" fill="#F4D35E" />
 </svg>

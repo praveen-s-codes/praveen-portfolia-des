@@ -26,7 +26,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
               duration={1.0}
               trigger="load"
               hoverEffect="wave"
-              accentColor="#DD6E42"
+              accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
               textAlign="left"
             />
           ) : (
@@ -86,7 +86,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
                 duration={0.9}
                 trigger="load"
                 hoverEffect="wave"
-                accentColor="#DD6E42"
+                accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
                 textAlign=""
               />
               <SplitText
@@ -100,7 +100,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
                 duration={0.95}
                 trigger="load"
                 hoverEffect="wave"
-                accentColor="#DD6E42"
+                accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
                 textAlign=""
               />
             </>

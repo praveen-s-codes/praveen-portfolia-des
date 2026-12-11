@@ -2,7 +2,7 @@ import StarBorder from './StarBorder';
 
 /**
  * Portfolio-themed preset wrapper over React Bits <StarBorder />
- * matching the 60/30/10 Dark Slate & Warm Sand palette across themes.
+ * matching the 60/30/10 Neon Sunshine Bliss (#0D3B66 · #FAF0CA · #F4D35E) palette.
  */
 export default function StarCtaButton({
   theme = 'dark',
@@ -16,23 +16,23 @@ export default function StarCtaButton({
 
   const presetProps = isPrimary
     ? {
-        color: '#DD6E42',
-        trailColor: isLight ? '#4F6D7A' : '#E8DAB2',
-        backgroundColor: isLight ? '#FAF5E7' : '#18252C',
-        textColor: isLight ? '#263A43' : '#E8DAB2',
-        borderColor: isLight ? 'rgba(79, 109, 122, 0.36)' : 'rgba(79, 109, 122, 0.55)',
+        color: isLight ? '#0D3B66' : '#F4D35E',
+        trailColor: isLight ? '#946A05' : '#FAF0CA',
+        backgroundColor: isLight ? '#FFFBE8' : '#0A2E52',
+        textColor: isLight ? '#0D3B66' : '#FAF0CA',
+        borderColor: isLight ? 'rgba(13, 59, 102, 0.28)' : 'rgba(250, 240, 202, 0.24)',
         duration: 4,
         thickness: 1.5,
         radius: 10,
-        glow: 0.7,
+        glow: isLight ? 0.55 : 0.72,
         sparkle: true,
       }
     : {
-        color: isLight ? '#4F6D7A' : '#E8DAB2',
-        trailColor: isLight ? '#DD6E42' : '#4F6D7A',
-        backgroundColor: isLight ? '#EFE4C4' : '#1D2C34',
-        textColor: isLight ? '#263A43' : '#E8DAB2',
-        borderColor: isLight ? 'rgba(79, 109, 122, 0.30)' : 'rgba(79, 109, 122, 0.42)',
+        color: isLight ? '#946A05' : '#FAF0CA',
+        trailColor: isLight ? '#0D3B66' : '#F4D35E',
+        backgroundColor: isLight ? '#F3E5B0' : '#0D3B66',
+        textColor: isLight ? '#0D3B66' : '#FAF0CA',
+        borderColor: isLight ? 'rgba(13, 59, 102, 0.24)' : 'rgba(250, 240, 202, 0.2)',
         duration: 4.5,
         thickness: 1,
         radius: 10,

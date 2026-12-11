@@ -47,7 +47,7 @@ export default function SkillIcon({ name }) {
 
     case 'Frontend Development':
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="16 18 22 12 16 6" />
           <polyline points="8 6 2 12 8 18" />
           <line x1="14" y1="4" x2="10" y2="20" />
@@ -56,7 +56,7 @@ export default function SkillIcon({ name }) {
 
     case 'UI/UX Design':
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 19l7-7 3 3-7 7-3-3z" />
           <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
           <path d="M2 2l7.586 7.586" />
@@ -77,7 +77,7 @@ export default function SkillIcon({ name }) {
 
     case 'Wireframing':
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <line x1="3" y1="9" x2="21" y2="9" />
           <line x1="9" y1="21" x2="9" y2="9" />
@@ -86,7 +86,7 @@ export default function SkillIcon({ name }) {
 
     case 'Prototyping':
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
           <polyline points="2 17 12 22 22 17" />
           <polyline points="2 12 12 17 22 12" />
@@ -140,15 +140,15 @@ export default function SkillIcon({ name }) {
 
     case 'Antigravity':
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
-          <circle cx="12" cy="12" r="2.2" fill="var(--first-color)" stroke="none" />
+          <circle cx="12" cy="12" r="2.2" fill="var(--accent-text)" stroke="none" />
         </svg>
       );
 
     default:
       return (
-        <svg {...props} fill="none" stroke="var(--first-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg {...props} fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 8v8M8 12h8" />
         </svg>
