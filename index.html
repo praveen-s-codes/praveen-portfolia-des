@@ -4,29 +4,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praveen — UI/UX Designer &amp; Frontend Developer</title>
+  <title>S Praveen — UI/UX Designer &amp; React Frontend Developer | Portfolio</title>
+  <meta name="title" content="S Praveen — UI/UX Designer &amp; React Frontend Developer | Portfolio" />
   <meta name="description"
-    content="Portfolio of Praveen, purshing B tech IT , UI/UX Designer, and Frontend Developer crafting clear, human-centered interfaces and modern web applications." />
-  <meta name="author" content="Praveen" />
-  <meta name="theme-color" content="#0D3B66" />
+    content="Portfolio of S Praveen, a B.Tech IT student, UI/UX Designer, and Frontend Developer in Chennai specializing in Figma prototypes, React interfaces, and responsive web applications." />
+  <meta name="keywords"
+    content="S Praveen, Praveen S, UI/UX Designer, Frontend Developer, React Developer, Figma Designer, Web Developer Chennai, B.Tech IT Portfolio" />
+  <meta name="author" content="S Praveen" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111110" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Praveen — UI/UX Designer &amp; Frontend Developer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="S Praveen Portfolio" />
+  <meta property="og:title" content="S Praveen — UI/UX Designer &amp; React Frontend Developer" />
   <meta property="og:description"
-    content="Designing ideas. Building digital experiences. Explore selected UI/UX and frontend development work by Praveen." />
+    content="Explore UI/UX design case studies, Figma workflows, React frontend projects, skills, and certifications by S Praveen." />
+  <meta property="og:image" content="/images/hero-workspace.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Praveen — UI/UX Designer &amp; Frontend Developer" />
+  <meta name="twitter:title" content="S Praveen — UI/UX Designer &amp; React Frontend Developer" />
   <meta name="twitter:description"
-    content="Designing ideas. Building digital experiences. Explore selected UI/UX and frontend development work by Praveen." />
+    content="UI/UX design, Figma prototyping, and responsive React frontend engineering portfolio of S Praveen." />
+  <meta name="twitter:image" content="/images/hero-workspace.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "S Praveen",
+      "jobTitle": "UI/UX Designer and Frontend Developer",
+      "description": "B.Tech Information Technology student in Chennai focused on UI/UX design in Figma and responsive React frontend development.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chennai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      },
+      "email": "mailto:senthilpraveen200718@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/praveen-s-089a62327",
+        "https://github.com/praveen-s-codes"
+      ],
+      "knowsAbout": [
+        "UI/UX Design",
+        "Frontend Development",
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Figma",
+        "Wireframing",
+        "Prototyping",
+        "Firebase"
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('praveen-theme');
         var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#111110');
       } catch (e) {}
     })();
   </script>

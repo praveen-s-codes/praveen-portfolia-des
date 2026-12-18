@@ -29,7 +29,7 @@ export default function FinalCTA({ theme = 'dark' }) {
               Have a Project in Mind?
             </h2>
             <p className="final-cta__subtitle">
-              Let&apos;s connect and create something meaningful together.
+              Share your project scope, role details, or collaboration idea to start a conversation.
             </p>
 
             {!formOpen ? (

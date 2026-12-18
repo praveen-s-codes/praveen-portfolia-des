@@ -2,30 +2,30 @@ import { useEffect, useRef } from 'react';
 
 const DARK_PALETTE = {
   orbs: [
-    { r: 13, g: 59, b: 102, alpha: 0.38 },    // 60/30 Royal Navy (#0D3B66)
-    { r: 244, g: 211, b: 94, alpha: 0.10 },   // 10% Sunshine Yellow (#F4D35E)
-    { r: 250, g: 240, b: 202, alpha: 0.08 },  // Soft Cream (#FAF0CA)
+    { r: 200, g: 138, b: 91, alpha: 0.035 },  // Whisper-quiet Matte Bronze
+    { r: 242, g: 240, b: 235, alpha: 0.02 },  // Soft Warm Alabaster
+    { r: 148, g: 144, b: 135, alpha: 0.025 }, // Neutral Stone
   ],
-  dotColor: '250, 240, 202',
-  lineColor: '244, 211, 94',
-  dotAlphaMin: 0.2,
-  dotAlphaMax: 0.62,
-  lineAlpha: 0.14,
-  cursorLineAlpha: 0.32,
+  dotColor: '242, 240, 235',
+  lineColor: '200, 138, 91',
+  dotAlphaMin: 0.08,
+  dotAlphaMax: 0.22,
+  lineAlpha: 0.055,
+  cursorLineAlpha: 0.12,
 };
 
 const LIGHT_PALETTE = {
   orbs: [
-    { r: 244, g: 211, b: 94, alpha: 0.26 },   // 10% Sunshine Yellow (#F4D35E)
-    { r: 13, g: 59, b: 102, alpha: 0.11 },    // 30% Royal Navy (#0D3B66)
-    { r: 255, g: 251, b: 232, alpha: 0.32 },  // 60% Cream (#FAF0CA)
+    { r: 29, g: 78, b: 216, alpha: 0.022 },   // Crisp faint Slate-Blue air
+    { r: 15, g: 23, b: 42, alpha: 0.015 },    // Clean Graphite ink whisper
+    { r: 71, g: 85, b: 105, alpha: 0.018 },   // Subtle cool paper slate
   ],
-  dotColor: '13, 59, 102',
-  lineColor: '13, 59, 102',
-  dotAlphaMin: 0.18,
-  dotAlphaMax: 0.45,
-  lineAlpha: 0.1,
-  cursorLineAlpha: 0.22,
+  dotColor: '15, 23, 42',
+  lineColor: '29, 78, 216',
+  dotAlphaMin: 0.05,
+  dotAlphaMax: 0.13,
+  lineAlpha: 0.04,
+  cursorLineAlpha: 0.09,
 };
 
 function createParticles(width, height) {
@@ -56,9 +56,11 @@ export default function BackgroundAnimation({ theme = 'dark' }) {
   const canvasRef = useRef(null);
   const themeRef = useRef(theme);
   const redrawStaticRef = useRef(null);
+  const orbSpritesRef = useRef(null);
 
   useEffect(() => {
     themeRef.current = theme;
+    orbSpritesRef.current = null; // Rebuild lightweight cached orb sprites for the active palette
     redrawStaticRef.current?.();
   }, [theme]);
 
@@ -73,7 +75,7 @@ export default function BackgroundAnimation({ theme = 'dark' }) {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.25 : 1.5);
     let particles = createParticles(width, height);
 
     const pointer = { x: -9999, y: -9999, active: false };
@@ -84,10 +86,32 @@ export default function BackgroundAnimation({ theme = 'dark' }) {
       { bx: 0.52, by: 0.78, size: 0.44, speedX: 0.15, speedY: 0.19, phase: 4.3 },
     ];
 
+    const getOrbSprites = (palette) => {
+      if (orbSpritesRef.current) return orbSpritesRef.current;
+      const spriteSize = 128;
+      const half = spriteSize / 2;
+      orbSpritesRef.current = palette.orbs.map((color) => {
+        const offscreen = document.createElement('canvas');
+        offscreen.width = spriteSize;
+        offscreen.height = spriteSize;
+        const octx = offscreen.getContext('2d');
+        if (octx) {
+          const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+          grad.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${color.alpha})`);
+          grad.addColorStop(0.55, `rgba(${color.r}, ${color.g}, ${color.b}, ${color.alpha * 0.32})`);
+          grad.addColorStop(1, `rgba(${color.r}, ${color.g}, ${color.b}, 0)`);
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, spriteSize, spriteSize);
+        }
+        return offscreen;
+      });
+      return orbSpritesRef.current;
+    };
+
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.25 : 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -103,10 +127,10 @@ export default function BackgroundAnimation({ theme = 'dark' }) {
       const minDim = Math.min(width, height);
       const maxDim = Math.max(width, height);
 
-      // 1. Soft drifting aurora orbs
+      // 1. Soft drifting aurora orbs (drawn from cached 128px textures for minimal GPU fill cost)
+      const orbSprites = getOrbSprites(palette);
       for (let i = 0; i < orbs.length; i += 1) {
         const orb = orbs[i];
-        const color = palette.orbs[i];
         const driftX = Math.sin(timeSec * orb.speedX + orb.phase) * width * 0.08;
         const driftY = Math.cos(timeSec * orb.speedY + orb.phase) * height * 0.07;
 
@@ -117,15 +141,7 @@ export default function BackgroundAnimation({ theme = 'dark' }) {
         const cy = height * orb.by + driftY + parallaxY;
         const rad = Math.max(180, maxDim * orb.size);
 
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-        grad.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${color.alpha})`);
-        grad.addColorStop(0.55, `rgba(${color.r}, ${color.g}, ${color.b}, ${color.alpha * 0.32})`);
-        grad.addColorStop(1, `rgba(${color.r}, ${color.g}, ${color.b}, 0)`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.drawImage(orbSprites[i], cx - rad, cy - rad, rad * 2, rad * 2);
       }
 
       // 2. Update & draw subtle floating particles

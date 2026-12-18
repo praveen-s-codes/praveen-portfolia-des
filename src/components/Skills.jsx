@@ -1,5 +1,5 @@
 import { SKILLS_DATA } from '../data/portfolioData';
-import RotatingCards3D from './RotatingCards3D';
+import SkillLoop from './SkillLoop';
 
 export default function Skills() {
   return (
@@ -11,7 +11,7 @@ export default function Skills() {
 
         <div className="services__stack">
           {/* 1. Development Skills */}
-          <article className="services__card services__card--carousel" data-reveal>
+          <article className="services__card services__card--loop" data-reveal>
             <div className="blob-animate services__blob" aria-hidden="true" />
 
             <div className="services__header-row">
@@ -19,7 +19,7 @@ export default function Skills() {
                 <span className="services__subtitle">Core Skills</span>
                 <h3 className="services__title">Development Skills</h3>
                 <p className="services__description">
-                  Building clean, responsive user interfaces and interactive web applications with modern frontend fundamentals and UI/UX design principles.
+                  Core web technologies used to build fast, readable, and responsive interfaces across desktop and mobile devices.
                 </p>
               </div>
               <span className="services__count-pill" aria-label="6 development skills">
@@ -27,17 +27,17 @@ export default function Skills() {
               </span>
             </div>
 
-            <RotatingCards3D
+            <SkillLoop
               items={SKILLS_DATA.developmentSkills}
               badgeLabel="Skill"
-              ariaLabel="Development Skills 3D rotating cards"
-              autoSpeed={13}
-              direction={1}
+              ariaLabel="Development Skills continuous loop"
+              direction="left"
+              duration={26}
             />
           </article>
 
           {/* 2. Tools & Technologies */}
-          <article className="services__card services__card--carousel" data-reveal>
+          <article className="services__card services__card--loop" data-reveal>
             <div className="blob-animate services__blob services__blob--2" aria-hidden="true" />
 
             <div className="services__header-row">
@@ -45,7 +45,7 @@ export default function Skills() {
                 <span className="services__subtitle">Tools</span>
                 <h3 className="services__title">Tools &amp; Technologies</h3>
                 <p className="services__description">
-                  Design, prototyping, database, and version-control tools used to plan, craft, and ship digital projects efficiently.
+                  UI/UX design, prototyping, backend, version-control, and media tools used from wireframing through deployment.
                 </p>
               </div>
               <span className="services__count-pill" aria-label="9 tools and technologies">
@@ -53,12 +53,12 @@ export default function Skills() {
               </span>
             </div>
 
-            <RotatingCards3D
+            <SkillLoop
               items={SKILLS_DATA.tools}
               badgeLabel="Tool"
-              ariaLabel="Tools and Technologies 3D rotating cards"
-              autoSpeed={11}
-              direction={-1}
+              ariaLabel="Tools and Technologies continuous loop"
+              direction="right"
+              duration={34}
             />
           </article>
         </div>

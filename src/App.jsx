@@ -6,7 +6,6 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Certifications from './components/Certifications';
-import Publications from './components/Publications';
 import Approach from './components/Approach';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
@@ -17,8 +16,9 @@ import Preloader from './components/Preloader';
 import BackgroundAnimation from './components/BackgroundAnimation';
 import { PROJECTS } from './data/portfolioData';
 import { useScrollReveal } from './hooks/useScrollReveal';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
-const SECTION_IDS = ['top', 'about', 'skills', 'projects', 'experience', 'certifications', 'publications', 'contact'];
+const SECTION_IDS = ['top', 'about', 'skills', 'projects', 'experience', 'certifications', 'contact'];
 
 function getProjectFromHash() {
   const match = window.location.hash.match(/^#\/projects\/(.+)$/);
@@ -42,6 +42,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useScrollReveal(selectedProject ? selectedProject.id : 'single-page');
+  useSmoothScroll(!loading);
 
   // Hide preloader after animation completes (2.8s fade-out starts + 0.5s duration)
   useEffect(() => {
@@ -51,6 +52,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#111110');
+    }
     try {
       localStorage.setItem('praveen-theme', theme);
     } catch {
@@ -137,7 +142,6 @@ export default function App() {
             <Experience />
             <Skills />
             <Certifications />
-            <Publications />
             <Approach />
             <FAQ />
             <Contact theme={theme} />

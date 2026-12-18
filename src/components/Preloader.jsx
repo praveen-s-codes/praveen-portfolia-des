@@ -7,7 +7,7 @@ export default function Preloader({ onDone }) {
 
       <div className="preloader__inner">
         {/* Name letter-by-letter */}
-        <h1 className="preloader__name" aria-label="S PRAVEEN">
+        <p className="preloader__name" aria-label="S PRAVEEN">
           {'S PRAVEEN'.split('').map((char, i) => (
             <span
               key={i}
@@ -17,7 +17,7 @@ export default function Preloader({ onDone }) {
               {char === ' ' ? '\u00A0' : char}
             </span>
           ))}
-        </h1>
+        </p>
 
         {/* Role tag */}
         <p className="preloader__role">UI/UX Designer &amp; Frontend Developer</p>

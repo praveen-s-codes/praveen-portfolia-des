@@ -92,11 +92,14 @@ const SplitText = ({
   useEffect(() => {
     if (fontsLoaded) return undefined;
     let active = true;
-    document.fonts.ready.then(() => {
+    const finish = () => {
       if (active) setFontsLoaded(true);
-    });
+    };
+    const timer = setTimeout(finish, 900);
+    document.fonts?.ready?.then(finish);
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, [fontsLoaded]);
 

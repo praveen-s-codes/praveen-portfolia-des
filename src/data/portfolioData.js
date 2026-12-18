@@ -5,7 +5,6 @@ export const NAV_ITEMS = [
   { id: 'projects',      label: 'Projects',      href: '#projects' },
   { id: 'experience',    label: 'Experience',    href: '#experience' },
   { id: 'certifications',label: 'Certifications',href: '#certifications' },
-  { id: 'publications',  label: 'Publications',  href: '#publications' },
   { id: 'contact',       label: 'Contact',       href: '#contact' },
 ];
 
@@ -15,9 +14,9 @@ export const HERO_DATA = {
   splitLabel: 'Creative',
   roleLine1: 'UI/UX Designer &',
   roleLine2: 'Frontend Developer',
-  headline: 'Designing ideas. Building digital experiences.',
+  headline: 'UI/UX designer and React frontend developer.',
   intro:
-    'B.Tech IT student passionate about crafting intuitive user interfaces and responsive, accessible web applications.',
+    'B.Tech IT student in Chennai designing interfaces in Figma and building fast, accessible React web applications.',
   profileImage: `${import.meta.env.BASE_URL}images/WhatsApp%20Image%202026-11-27%20at%209.52.46%20PM.jpeg`,
   profileAlt: 'S Praveen — UI/UX Designer and Frontend Developer',
   resumeHref: `${import.meta.env.BASE_URL}resume.pdf`,
@@ -25,13 +24,13 @@ export const HERO_DATA = {
 
 export const ABOUT_DATA = {
   titleHighlight: 'Creativity',
-  titleRest: 'Is My Passion',
+  titleRest: 'With Engineering Rigor',
   description:
-    'I am S Praveen, a B.Tech Information Technology student focused on bridging UI/UX design with clean frontend engineering. My learning journey spans wireframing and prototyping in Figma to building responsive interfaces with HTML, CSS, JavaScript, React, and Firebase.',
+    'I am S Praveen, a B.Tech Information Technology student bridging UI/UX design with frontend web development. My workflow moves from user flows, wireframes, and interactive prototypes in Figma to clean, accessible code built with HTML, CSS, JavaScript, React, and Firebase.',
   approachNote:
-    'I believe digital products should feel calm, clear, and effortless — pairing structured visual hierarchy with maintainable code.',
+    'Every interface is structured for high readability, clear typographic hierarchy, and reliable responsiveness across mobile, tablet, and desktop screens.',
   image: `${import.meta.env.BASE_URL}images/hero-workspace.jpg`,
-  imageAlt: 'UI/UX Design and Frontend Development workspace',
+  imageAlt: 'UI/UX design system and React frontend workspace by S Praveen',
 };
 
 export const PROJECTS = [
@@ -41,20 +40,20 @@ export const PROJECTS = [
     category: 'UI/UX & Web',
     title: 'SparkTech',
     summary:
-      'Digital marketing agency website redesign focused on clear service presentation, unified brand consistency, and responsive layouts across devices.',
+      'Website redesign for SparkTech Digital Marketing Agency that clarifies service offerings, unifies page hierarchy, and sharpens mobile and desktop responsiveness.',
     technologies: ['UI/UX Design', 'Figma', 'Responsive Web'],
     image: `${import.meta.env.BASE_URL}images/sparktech-web.jpg`,
-    imageAlt: 'SparkTech Digital Marketing Website preview',
+    imageAlt: 'SparkTech Digital Marketing Agency redesigned website layout preview',
     liveUrl: 'https://www.sparktechdm.com/',
     caseStudy: {
       problem:
-        'The agency web presence needed clearer service organization and a cohesive visual system.',
+        'Visitors needed a clearer overview of agency services and stronger visual hierarchy across desktop and mobile viewports.',
       solution:
-        'Redesigned the layout around scannable service pillars, strong typography, and responsive grids.',
+        'Restructured page sections around scannable service pillars, high-contrast typography, and consistent responsive grids.',
       designApproach:
-        'Created consistent spacing, color tokens, and modular sections in Figma.',
+        'Defined reusable spacing tokens, accessible color contrast, and modular section wireframes in Figma.',
       implementation:
-        'Verified responsive behavior across desktop, tablet, and mobile viewports.',
+        'Verified responsive typography, touch targets, and layout stability across desktop, tablet, and mobile screens.',
     },
   },
 ];
@@ -63,10 +62,10 @@ export const TIMELINE_DATA = {
   education: [
     {
       title: 'B.Tech in Information Technology',
-      subtitle: 'Undergraduate Engineering',
+      subtitle: 'Undergraduate Engineering · Chennai',
       year: 'Pursuing',
       description:
-        'Building strong foundations in software engineering, web technologies, problem-solving, and human-centered interface design.',
+        'Studying software engineering, web architecture, human-computer interaction, and responsive frontend development.',
     },
   ],
   journey: [
@@ -75,21 +74,21 @@ export const TIMELINE_DATA = {
       subtitle: 'Figma · Wireframing · User Flows',
       year: 'Core Focus',
       description:
-        'Designing user-friendly interfaces, wireframes, and interactive prototypes with attention to usability and visual hierarchy.',
+        'Designing structured interfaces, component systems, wireframes, and clickable prototypes centered on user clarity and task completion.',
     },
     {
       title: 'Frontend Web Development',
       subtitle: 'HTML · CSS · JavaScript · React · Firebase',
       year: 'Core Focus',
       description:
-        'Translating design systems into responsive, accessible web applications and real-time interfaces.',
+        'Building semantic, WCAG-readable React interfaces and responsive web layouts backed by clean state and Firebase integration.',
     },
     {
       title: 'Graphic Design & Content Creation',
-      subtitle: 'Adobe Photoshop · Video Editing · Visual Media',
+      subtitle: 'Adobe Photoshop · Premiere Pro · Visual Media',
       year: 'Creative',
       description:
-        'Combining graphic design and video editing to communicate ideas clearly across digital platforms.',
+        'Producing web visuals, brand assets, and edited video content with Adobe Photoshop and Adobe Premiere Pro.',
     },
   ],
 };
@@ -121,26 +120,26 @@ export const APPROACH_PILLARS = [
     number: '01',
     title: 'Clarity First',
     description:
-      'Every screen should guide attention naturally and communicate what matters without visual noise.',
+      'Every screen prioritizes readable typography and plain hierarchy so visitors find answers quickly without visual clutter.',
   },
   {
     number: '02',
     title: 'Responsive Precision',
     description:
-      'Interfaces are crafted to feel balanced and intentional from 320px mobile screens to wide desktops.',
+      'Layouts, spacing, and tap targets stay balanced from 320px mobile screens through full desktop monitors.',
   },
   {
     number: '03',
     title: 'Design-to-Code Continuity',
     description:
-      'Understanding both Figma and React ensures visual craft survives intact into production code.',
+      'Working fluency in both Figma and React keeps typography, spacing tokens, and accessibility consistent into production.',
   },
 ];
 
 export const CONTACT_DATA = {
-  headline: "Let's Build Something Meaningful",
+  headline: "Let's Build Your Next Web Project",
   subtext:
-    'Open to UI/UX design, frontend development, and creative collaborations.',
+    'Available for UI/UX design roles, React frontend development, internships, and collaborative builds.',
   email: 'senthilpraveen200718@gmail.com',
   linkedin: 'https://www.linkedin.com/in/praveen-s-089a62327',
   github: 'https://github.com/praveen-s-codes',
@@ -185,27 +184,6 @@ export const CERTIFICATIONS_DATA = [
   },
 ];
 
-/**
- * Add verified conference papers and research publications here.
- * Place paper PDF files in: public/assets/publications/
- *
- * Item shape:
- * {
- *   id: 'unique-id',
- *   title: 'Research Paper Title',
- *   conference: 'Conference or Journal Name',
- *   date: 'Month Year', // or '2026'
- *   authors: 'S Praveen, Co-Author Name',
- *   abstract: 'Short abstract or description of the research paper.',
- *   pdfUrl: `${import.meta.env.BASE_URL}assets/publications/paper-file.pdf`,
- *   downloadName: 'Research-Paper.pdf', // optional custom download filename
- *   previewImage: `${import.meta.env.BASE_URL}assets/publications/paper-thumb.jpg`, // optional thumbnail
- *   doiUrl: 'https://doi.org/...', // optional DOI or official publication URL
- *   doiLabel: 'DOI Link', // optional button label
- * }
- */
-export const PUBLICATIONS_DATA = [];
-
 export const CONTACT_PURPOSES = [
   'Freelance Project',
   'UI/UX Design',
@@ -218,32 +196,32 @@ export const CONTACT_PURPOSES = [
 export const FAQ_DATA = [
   {
     id: 'faq-services',
-    question: 'What roles and projects are you open to?',
+    question: 'What UI/UX design and frontend developer roles are you open to?',
     answer:
-      'I am open to UI/UX design, frontend web development, freelance projects, internship opportunities, and creative collaborations.',
+      'I am available for UI/UX design internships, React frontend developer roles, freelance web design projects, and collaborative web builds.',
   },
   {
     id: 'faq-stack',
-    question: 'Which technologies and design tools do you work with?',
+    question: 'Which frontend frameworks and UI/UX design tools do you use?',
     answer:
-      'For development I work with HTML, CSS, JavaScript, React, Firebase, Git & GitHub, and VS Code. For design and media I use Figma (wireframing and prototyping), Adobe Photoshop, and Adobe Premiere Pro.',
+      'For frontend engineering I work with HTML, CSS, JavaScript, React, Firebase, Git & GitHub, and VS Code. For UI/UX design and visual media I use Figma, Wireframing, Prototyping, Adobe Photoshop, and Adobe Premiere Pro.',
   },
   {
     id: 'faq-education',
     question: 'What is your current educational background?',
     answer:
-      'I am pursuing a B.Tech in Information Technology, building strong foundations in software engineering, web technologies, and human-centered interface design.',
+      'I am pursuing a B.Tech in Information Technology in Chennai, focusing on web technologies, software engineering fundamentals, and human-centered UI/UX design.',
   },
   {
     id: 'faq-approach',
-    question: 'How do you approach designing and building a website?',
+    question: 'How do you design and build a responsive website from Figma to React?',
     answer:
-      'I start with clarity and user flow in Figma, ensure responsive precision across mobile and desktop viewports, and translate the visual system into clean, maintainable React code.',
+      'I map user flows and wireframes in Figma, verify typographic readability and contrast in both dark and light modes, and implement clean responsive React components tested across mobile and desktop viewports.',
   },
   {
     id: 'faq-contact',
-    question: 'How can I download your resume or reach out to you?',
+    question: 'How can I download your resume or contact you for work?',
     answer:
-      'You can download my resume PDF from the Hero or Contact section, connect with me on LinkedIn or GitHub, or click "Let’s Work Together" below to send a message directly.',
+      'You can download my resume PDF from the Hero or Contact sections, message me via LinkedIn or GitHub, or click "Let’s Work Together" below to send your project inquiry.',
   },
 ];

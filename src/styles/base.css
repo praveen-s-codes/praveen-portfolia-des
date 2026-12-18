@@ -17,11 +17,15 @@ html {
   overflow-x: clip;
 }
 
+html.is-wheel-smoothing {
+  scroll-behavior: auto;
+}
+
 body {
   background-color: var(--body-color);
   color: var(--text-color);
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.7;
   overflow-x: clip;
   transition:
     background-color 280ms var(--ease-editorial),
@@ -137,15 +141,14 @@ ul {
   color: var(--accent-text);
 }
 
-/* Signature Ambient Blob Glow (zero-cost radial gradient instead of GPU blur filter) */
+/* Subtle Ambient Tone (quiet matte atmospheric wash, zero neon blur filter) */
 .blob-animate {
   width: 220px;
   height: 220px;
   background: radial-gradient(
     circle,
-    rgba(244, 211, 94, 0.24) 0%,
-    rgba(13, 59, 102, 0.32) 48%,
-    transparent 72%
+    rgba(200, 138, 91, 0.07) 0%,
+    transparent 68%
   );
   border-radius: 50%;
   position: absolute;
@@ -156,9 +159,8 @@ ul {
 [data-theme='light'] .blob-animate {
   background: radial-gradient(
     circle,
-    rgba(244, 211, 94, 0.34) 0%,
-    rgba(13, 59, 102, 0.12) 48%,
-    transparent 72%
+    rgba(29, 78, 216, 0.045) 0%,
+    transparent 68%
   );
 }
 
@@ -188,8 +190,9 @@ ul {
 
 .button:hover {
   background-color: var(--first-color-alt);
+  border-color: var(--first-color-alt);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(244, 211, 94, 0.26);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .button--ghost {
@@ -201,7 +204,7 @@ ul {
 .button--ghost:hover {
   background-color: var(--surface-elevated);
   border-color: var(--first-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--glass-shadow);
 }
 
 @media (max-width: 479px) {

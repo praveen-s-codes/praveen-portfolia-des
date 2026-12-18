@@ -2,7 +2,7 @@ import StarBorder from './StarBorder';
 
 /**
  * Portfolio-themed preset wrapper over React Bits <StarBorder />
- * matching the 60/30/10 Neon Sunshine Bliss (#0D3B66 · #FAF0CA · #F4D35E) palette.
+ * using the restrained Charcoal / Alabaster & Matte Bronze palette.
  */
 export default function StarCtaButton({
   theme = 'dark',
@@ -16,27 +16,27 @@ export default function StarCtaButton({
 
   const presetProps = isPrimary
     ? {
-        color: isLight ? '#0D3B66' : '#F4D35E',
-        trailColor: isLight ? '#946A05' : '#FAF0CA',
-        backgroundColor: isLight ? '#FFFBE8' : '#0A2E52',
-        textColor: isLight ? '#0D3B66' : '#FAF0CA',
-        borderColor: isLight ? 'rgba(13, 59, 102, 0.28)' : 'rgba(250, 240, 202, 0.24)',
-        duration: 4,
-        thickness: 1.5,
+        color: isLight ? '#1D4ED8' : '#C88A5B',
+        trailColor: isLight ? '#64748B' : '#6E6B64',
+        backgroundColor: isLight ? '#FFFFFF' : '#191917',
+        textColor: isLight ? '#0F172A' : '#F2F0EB',
+        borderColor: isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(242, 240, 235, 0.18)',
+        duration: 4.5,
+        thickness: 1.25,
         radius: 10,
-        glow: isLight ? 0.55 : 0.72,
-        sparkle: true,
+        glow: isLight ? 0.16 : 0.25,
+        sparkle: false,
       }
     : {
-        color: isLight ? '#946A05' : '#FAF0CA',
-        trailColor: isLight ? '#0D3B66' : '#F4D35E',
-        backgroundColor: isLight ? '#F3E5B0' : '#0D3B66',
-        textColor: isLight ? '#0D3B66' : '#FAF0CA',
-        borderColor: isLight ? 'rgba(13, 59, 102, 0.24)' : 'rgba(250, 240, 202, 0.2)',
-        duration: 4.5,
+        color: isLight ? '#475569' : '#949087',
+        trailColor: isLight ? '#1D4ED8' : '#C88A5B',
+        backgroundColor: isLight ? '#F1F5F9' : '#111110',
+        textColor: isLight ? '#0F172A' : '#CFCBC2',
+        borderColor: isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(242, 240, 235, 0.14)',
+        duration: 5,
         thickness: 1,
         radius: 10,
-        glow: 0.45,
+        glow: 0.14,
         sparkle: false,
       };
 

@@ -1,14 +1,49 @@
+import { useEffect, useState } from 'react';
 import { CONTACT_DATA, HERO_DATA } from '../data/portfolioData';
+import MagicRings from './MagicRings';
 import SplitText from './SplitText';
 import StarCtaButton from './StarCtaButton';
+import SwarmCursor from './SwarmCursor';
 import { IconDownload, IconGitHub, IconLinkedIn, IconMail } from './Icons';
 
 export default function Hero({ introReady = true, theme = 'dark' }) {
-  return (
-    <section id="top" className="home section" aria-labelledby="hero-heading">
-      <div className="home__shadow" aria-hidden="true" />
+  const [isCompact, setIsCompact] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
 
-      <div className="home__container container">
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (event) => setIsCompact(event.matches);
+    setIsCompact(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  return (
+    <section id="top" className="home section home--swarm" aria-labelledby="hero-heading">
+      <SwarmCursor
+        className="home__swarm"
+        count={isCompact ? 140 : 320}
+        size={isCompact ? 1.9 : 2.15}
+        spread={isCompact ? 62 : 90}
+        swirl={0.6}
+        tail={0.5}
+        trail={0.5}
+        wander={0.45}
+        depth={0.65}
+        speed={0.95}
+        color={theme === 'light' ? '#CBD5E1' : '#8C877C'}
+        accentColor={theme === 'light' ? '#3B82F6' : '#D49B6E'}
+        clickEffect="burst"
+        idle="roam"
+        lightMode={theme === 'light'}
+        targets="a, button, [data-swarm-target]"
+        enabled={introReady}
+        dpr={1.5}
+      >
+        <div className="home__shadow" aria-hidden="true" />
+
+        <div className="home__container container">
         {/* Left: Greeting, Name, Intro & CTAs */}
         <div className="home__data">
           <span className="home__greeting">{HERO_DATA.greeting}</span>
@@ -26,7 +61,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
               duration={1.0}
               trigger="load"
               hoverEffect="wave"
-              accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
+              accentColor={theme === 'light' ? '#1E40AF' : '#D49B6E'}
               textAlign="left"
             />
           ) : (
@@ -55,10 +90,34 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
           </div>
         </div>
 
-        {/* Center: Profile Image with Ambient Blob Glow */}
+        {/* Center: Profile Image with MagicRings Background */}
         <div className="home__image">
           <div className="blob-animate home__blob" aria-hidden="true" />
-          <div className="home__profile-frame">
+          <div className="home__rings" aria-hidden="true">
+            <MagicRings
+              color={theme === 'light' ? '#1D4ED8' : '#C88A5B'}
+              colorTwo={theme === 'light' ? '#64748B' : '#8C877C'}
+              motion="pulse"
+              ringCount={6}
+              speed={0.75}
+              lineThickness={theme === 'light' ? 1.45 : 1.35}
+              glow={theme === 'light' ? 0.2 : 0.34}
+              baseRadius={0.295}
+              radiusStep={0.031}
+              expansion={0.022}
+              taper={1.22}
+              spin={0.18}
+              hoverScale={1.035}
+              hoverIntensity={0.55}
+              parallax={0.025}
+              clickBurst
+              intro
+              opacity={theme === 'light' ? 0.56 : 0.72}
+              theme={theme}
+              maxDevicePixelRatio={1.5}
+            />
+          </div>
+          <div className="home__profile-frame" data-swarm-target>
             <img
               src={HERO_DATA.profileImage}
               alt={HERO_DATA.profileAlt}
@@ -86,7 +145,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
                 duration={0.9}
                 trigger="load"
                 hoverEffect="wave"
-                accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
+                accentColor={theme === 'light' ? '#1E40AF' : '#D49B6E'}
                 textAlign=""
               />
               <SplitText
@@ -100,7 +159,7 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
                 duration={0.95}
                 trigger="load"
                 hoverEffect="wave"
-                accentColor={theme === 'light' ? '#946A05' : '#F4D35E'}
+                accentColor={theme === 'light' ? '#1E40AF' : '#D49B6E'}
                 textAlign=""
               />
             </>
@@ -143,7 +202,8 @@ export default function Hero({ introReady = true, theme = 'dark' }) {
             </a>
           </div>
         </div>
-      </div>
+        </div>
+      </SwarmCursor>
     </section>
   );
 }

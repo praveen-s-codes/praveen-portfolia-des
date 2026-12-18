@@ -33,9 +33,8 @@ export default function Footer() {
           </a>
 
           <p className="footer__desc">
-            UI/UX Designer &amp; Frontend Developer crafting intuitive digital
-            experiences. Passionate about clean design, accessible interfaces,
-            and thoughtful engineering.
+            UI/UX Designer &amp; React Frontend Developer in Chennai focused on
+            clear interfaces, WCAG readability, and maintainable web engineering.
           </p>
 
           <div className="footer__socials" aria-label="Social profiles">
